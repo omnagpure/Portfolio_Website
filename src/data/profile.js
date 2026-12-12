@@ -21,7 +21,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/om-nagpure/',
   email: 'omnagpure111@gmail.com',
 
-  siteUrl: 'https://omnagpure.pages.dev', // update after the first Cloudflare deploy
+  siteUrl: 'https://omnagpure.omnagpure111.workers.dev', // live Cloudflare Workers URL
 }
 
 export const education = [

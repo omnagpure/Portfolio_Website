@@ -37,7 +37,7 @@ Uses [Web3Forms](https://web3forms.com) (free). Create an access key with your e
 3. Framework preset **React (Vite)**, build command `npm run build`, output directory `dist`.
 4. Settings → Environment variables: add `VITE_WEB3FORMS_KEY`.
 5. Deploy. Every push to `main` redeploys automatically; HTTPS is on by default.
-6. If the project name gives a URL other than `omnagpure.pages.dev`, update `siteUrl` in `profile.js`
+6. If the project name gives a URL other than `omnagpure.omnagpure111.workers.dev`, update `siteUrl` in `profile.js`
    and the URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
 Client-side routes (`/projects/...`) and the 404 page work through Cloudflare Pages' built-in SPA fallback.

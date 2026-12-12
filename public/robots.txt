@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://omnagpure.pages.dev/sitemap.xml
+Sitemap: https://omnagpure.omnagpure111.workers.dev/sitemap.xml
