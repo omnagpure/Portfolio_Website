@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets config. "name" must match the project name in the Cloudflare dashboard.
+  "name": "omnagpure",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // React Router: serve index.html for unknown paths like /projects/vesper
+    "not_found_handling": "single-page-application"
+  }
+}
