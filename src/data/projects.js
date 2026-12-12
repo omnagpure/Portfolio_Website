@@ -1,0 +1,307 @@
+// ─────────────────────────────────────────────────────────────
+// Projects and case studies.
+// Screenshots: drop images into src/assets/projects/<slug>/
+// (png, jpg, jpeg or webp). They are picked up automatically;
+// the first one (alphabetical) becomes the card thumbnail.
+// To add a project, copy one object below and edit it.
+// ─────────────────────────────────────────────────────────────
+
+export const categories = ['All', 'AI / ML', 'Data Engineering', 'Web Development']
+
+export const projects = [
+  {
+    slug: 'vesper',
+    title: 'Vesper',
+    short: 'Vesper',
+    category: 'AI / ML',
+    status: 'Phases 1–8 of 10 complete',
+    accent: 'from-blue-500 to-violet-500',
+    summary:
+      'An AI-powered business intelligence platform that turns uploaded business datasets into cleaned data, KPIs, forecasts, anomalies, segments and evidence-backed recommendations.',
+    problem:
+      'Small teams sitting on spreadsheets rarely have a data analyst. Getting from a raw export to trustworthy KPIs, forecasts and explanations usually means hours of manual cleaning and ad-hoc analysis.',
+    stack: ['Python', 'Streamlit', 'Pandas', 'NumPy', 'Scikit-learn', 'Statsmodels', 'Plotly', 'SQLite', 'ReportLab', 'pytest'],
+    highlights: [
+      'CSV & Excel upload',
+      'Data profiling & cleaning',
+      'Forecasting',
+      'Anomaly detection',
+      'Supplier segmentation',
+      'PDF / HTML reports',
+    ],
+    github: 'https://github.com/omnagpure/AI-Business-Intelligence-Platform',
+    demo: '',
+    caseStudy: {
+      overview:
+        'Vesper is an AI business intelligence platform built with Streamlit that takes a business dataset from upload to a finished report. Supply chain is the showcase domain. It runs locally and needs no external AI API or paid service; every number on screen is computed from the uploaded data.',
+      objectives: [
+        'Accept the messy file formats real businesses actually export.',
+        'Make data cleaning transparent and reviewable instead of silent.',
+        'Compute business KPIs and apply forecasting, anomaly detection, segmentation and driver analysis.',
+        'Explain results with rule-based insights that cite their evidence.',
+        'Export shareable PDF and HTML reports.',
+      ],
+      architecture: [
+        { label: 'Ingestion', items: ['CSV / TSV / TXT', 'XLSX / XLSM / XLS'] },
+        { label: 'Cleaning & Semantics', items: ['Data-quality report', 'Reviewable cleaning log', 'Column-role detection'] },
+        { label: 'Analytics (pure pandas)', items: ['KPIs', 'Forecasting', 'Anomalies', 'Segments', 'Drivers'] },
+        { label: 'Insights', items: ['Rule-based insights', 'Evidence & recommendations'] },
+        { label: 'Delivery', items: ['Streamlit UI', 'PDF / HTML reports', 'CSV export'] },
+      ],
+      implementation: [
+        'Modular package layout (config, core, ingestion, cleaning, semantic, analytics, insights, reporting, visualization, ui, storage, auth) keeps business logic independent of the Streamlit UI.',
+        'The analytics layer is written as pure pandas functions so it can be unit-tested without the UI.',
+        'A column-meaning detector combines rules with a TF-IDF + Logistic Regression model to recognise what each column represents.',
+        'Forecasting uses Holt-Winters and ARIMA (Statsmodels) with rolling-origin validation to evaluate forecasts on held-out history.',
+        'Anomaly detection combines robust statistics (median/MAD, IQR, z-score) with scikit-learn Isolation Forest.',
+        'Segmentation uses K-Means; driver analysis uses Random Forest with permutation importance.',
+        'Reports are rendered with Matplotlib + ReportLab (PDF) and HTML templates; charts in the app use Plotly.',
+        'Accounts are stored in SQLite with Argon2id password hashes, with per-user data isolation and session handling.',
+      ],
+      features: [
+        'CSV, TSV, TXT, XLSX, XLSM and XLS upload',
+        'Data-quality report and profiling',
+        'Reviewable data cleaning with a change log',
+        'Automatic column-role and domain detection',
+        'Business KPI dashboard and data explorer',
+        'Holt-Winters / ARIMA forecasting with rolling-origin validation',
+        'Anomaly detection (MAD, IQR, z-score, Isolation Forest)',
+        'Supplier / customer segmentation with K-Means',
+        'Driver analysis with Random Forest + permutation importance',
+        'Evidence-based insights and recommendations',
+        'PDF and HTML report generation, CSV export',
+        'Light / dark theme, user accounts and per-user data isolation',
+      ],
+      challenges: [
+        {
+          challenge: 'Real business files arrive in many formats with inconsistent quality.',
+          solution:
+            'A dedicated ingestion layer supports six file formats, and every upload produces a data-quality report before any analysis runs.',
+        },
+        {
+          challenge: 'Automatic cleaning can silently change data and destroy trust in the results.',
+          solution: 'Cleaning steps are reviewable and recorded in a change log, so every transformation is visible.',
+        },
+        {
+          challenge: 'Forecasts built on too little history look confident but are unreliable.',
+          solution:
+            'Forecasting requires a minimum history (56 days, 26 weeks or 24 months) and is checked with rolling-origin validation.',
+        },
+        {
+          challenge: 'Driver and segment outputs are easy to misread as cause and effect.',
+          solution: 'Insights are worded as associations, not causes, and each one shows the evidence it is based on.',
+        },
+      ],
+      outcomes: [
+        'Tested end to end on a 180k-row supply chain dataset.',
+        'Phases 1–8 (ingestion through reporting) are complete and covered by 300+ pytest tests.',
+        'Runs entirely locally with free, open-source libraries: no paid API required.',
+        'Produces a full analysis from a single uploaded file, ending in a downloadable report.',
+      ],
+      future: [
+        'Phase 9: hardening and documentation.',
+        'Phase 10: public release and a hosted demo.',
+      ],
+    },
+  },
+  {
+    slug: 'serviceguru-solutions',
+    title: 'ServiceGuru Solutions: Client Business Website',
+    short: 'ServiceGuru Solutions',
+    category: 'Web Development',
+    status: 'Live · Client project',
+    accent: 'from-orange-500 to-blue-600',
+    summary:
+      'A responsive business website for a home and industrial services company in Chhatrapati Sambhajinagar, live on its own domain, with service pages and an online booking form.',
+    problem:
+      'A local service business needed a professional online presence where customers can see every service it offers and request a booking from any device.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'EmailJS', 'Google Analytics', 'Hostinger'],
+    highlights: ['7 service pages', 'Booking form', 'WhatsApp & click-to-call', 'Responsive design'],
+    github: '',
+    demo: 'https://www.servicegurusolutions.com',
+    caseStudy: {
+      overview:
+        'ServiceGuru Solutions offers solar maintenance, AC, electrical, fabrication, civil, plumbing and painting services. I built and published its website, which presents every service, answers common questions and lets customers request a booking online. It is live on the client’s own domain and hosted on Hostinger.',
+      objectives: [
+        'Present all of the client’s services clearly, each with its own page.',
+        'Make it easy for customers to get in touch: booking form, phone, WhatsApp and email.',
+        'Work well on phones, tablets and desktops.',
+        'Publish the site on a live custom domain.',
+      ],
+      architecture: [
+        { label: 'Pages', items: ['Home', 'Service pages', 'About, Careers, Contact'] },
+        { label: 'Frontend', items: ['React + React Router', 'Tailwind CSS', 'Built with Vite'] },
+        { label: 'Integrations', items: ['EmailJS booking form', 'WhatsApp & tel: links', 'Google Analytics'] },
+        { label: 'Hosting', items: ['Hostinger', 'Custom domain + HTTPS'] },
+      ],
+      implementation: [
+        'Single-page application in React with React Router for the home, about, careers, contact and per-service pages.',
+        'Styled with Tailwind CSS using a mobile-first, responsive layout.',
+        'Hero carousel that rotates through the client’s main services with “Explore Services” and “Book Now” calls to action.',
+        'Booking form (name, phone, service, message) that sends requests by email through EmailJS, so no backend server is needed.',
+        'Floating WhatsApp button and click-to-call phone links for quick contact on mobile.',
+        'Google Analytics added to track visits; the production build is deployed to Hostinger on the client’s domain.',
+      ],
+      features: [
+        'Rotating hero banner for each main service',
+        'Service cards with dedicated pages for 7 services',
+        'Online “Book Best Service” request form',
+        'WhatsApp button, click-to-call and email links',
+        '“Why Choose Us”, customer reviews and FAQ sections',
+        'Fully responsive on phones, tablets and desktops',
+      ],
+      challenges: [
+        {
+          challenge: 'Receiving booking requests without building or paying for a backend.',
+          solution: 'The form sends submissions straight to the business’s email through EmailJS.',
+        },
+        {
+          challenge: 'Many customers browse on phones and prefer calling or WhatsApp over forms.',
+          solution: 'A mobile-first layout with a floating WhatsApp button and tap-to-call numbers on every page.',
+        },
+      ],
+      outcomes: [
+        'The website is live at servicegurusolutions.com and used by the client as its online presence.',
+        'Customers can browse all services and send booking requests from any device.',
+      ],
+      future: [
+        'Add server rewrites so service pages also open correctly from direct links or a page refresh.',
+        'Add a meta description and per-page SEO tags.',
+      ],
+    },
+  },
+  {
+    slug: 'zombified',
+    title: 'Zombified: Story Community Platform',
+    short: 'Zombified',
+    category: 'Web Development',
+    status: 'Live',
+    accent: 'from-emerald-500 to-teal-600',
+    summary:
+      'A full-stack community website where people write, share and discover zombie stories, with accounts, feeds, tags, search, comments and likes. Built with Next.js and Supabase on Cloudflare Workers, entirely on free tiers.',
+    problem:
+      'Writers of niche fiction need a dedicated place to publish and find stories, and running a full-stack community site usually costs money for servers and databases.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Cloudflare Workers', 'OpenNext'],
+    highlights: ['Write & publish stories', 'Feeds, tags & search', 'Comments, likes & follows', 'Edge deployment'],
+    github: 'https://github.com/omnagpure/zombified',
+    demo: 'https://zombified.zdiary.workers.dev/',
+    caseStudy: {
+      overview:
+        'Zombified is a community website where users write and share zombie stories. Readers can browse Popular, New, Top and Following feeds, filter by tags, search, and react with comments and likes. It is a TypeScript Next.js application backed by Supabase and deployed to Cloudflare Workers, using only free tiers.',
+      objectives: [
+        'Give writers a simple, atmospheric place to publish and read stories.',
+        'Build a real full-stack app with authentication, a relational database and social features.',
+        'Deploy globally at zero hosting cost.',
+      ],
+      architecture: [
+        { label: 'Client', items: ['Next.js App Router', 'Tailwind CSS'] },
+        { label: 'Edge', items: ['Cloudflare Workers', 'OpenNext adapter', 'Session refresh proxy'] },
+        { label: 'Backend', items: ['Supabase Auth', 'Supabase (PostgreSQL)'] },
+        { label: 'Schema', items: ['Versioned SQL migrations'] },
+      ],
+      implementation: [
+        'Next.js App Router pages and components written in TypeScript and styled with Tailwind CSS.',
+        'Separate Supabase clients for browser and server code (lib/supabase), with a proxy that refreshes user sessions.',
+        'Stories, tags, comments, likes and follows stored in Supabase PostgreSQL, with the schema managed as versioned SQL migrations.',
+        'Feeds for Popular, New, Top and Following stories, plus tag pages and story search.',
+        'Built with the OpenNext adapter and deployed to Cloudflare Workers via Wrangler.',
+      ],
+      features: [
+        'Write and publish stories',
+        'Popular, New, Top and Following feeds',
+        'Tags and story search',
+        'Comments, likes and author follows',
+        'Reading-time estimates and community stats',
+        'Sign-in, plus privacy, terms, contact and support pages',
+      ],
+      challenges: [
+        {
+          challenge: 'Running a server-rendered Next.js app without paying for a server.',
+          solution: 'The OpenNext adapter builds the app for Cloudflare Workers, which runs it on the free tier.',
+        },
+        {
+          challenge: 'Keeping authentication sessions valid across server and client rendering.',
+          solution: 'Dedicated browser and server Supabase clients plus a proxy that refreshes sessions on each request.',
+        },
+      ],
+      outcomes: [
+        'Live and publicly accessible at zombified.zdiary.workers.dev.',
+        'Runs entirely on free tiers: Cloudflare Workers for hosting and Supabase for auth and database.',
+      ],
+      future: ['Grow the community and the story library.', 'Move to a custom domain.'],
+    },
+  },
+  {
+    slug: 'erp-crm-data-warehouse',
+    title: 'SQL Server Medallion ERP/CRM Data Warehouse',
+    short: 'ERP/CRM Data Warehouse',
+    category: 'Data Engineering',
+    status: 'Completed',
+    accent: 'from-cyan-500 to-blue-600',
+    summary:
+      'A data engineering project that builds a SQL Server data warehouse from ERP and CRM sources using the Medallion (Bronze / Silver / Gold) architecture, followed by SQL analytics.',
+    problem:
+      'ERP and CRM systems store related customer, product and sales data in different shapes. Without integration it is impossible to answer simple cross-system business questions reliably.',
+    stack: ['SQL Server', 'T-SQL', 'CSV', 'Data Modelling', 'Star Schema'],
+    highlights: ['Bronze / Silver / Gold layers', 'ETL pipelines', 'Star schema', 'SQL analytics views'],
+    github: 'https://github.com/omnagpure/Data-Warehouse-Analytics-Project',
+    demo: '',
+    caseStudy: {
+      overview:
+        'A warehouse that consolidates ERP and CRM CSV exports into a single analytical model in SQL Server, then answers business questions about customer behaviour, product performance and sales trends with SQL.',
+      objectives: [
+        'Ingest raw ERP and CRM CSV files into SQL Server.',
+        'Cleanse, standardise and integrate the two sources.',
+        'Model the result as a star schema that is easy to query.',
+        'Use SQL analytics to produce business insights.',
+      ],
+      architecture: [
+        { label: 'Sources', items: ['ERP (CSV)', 'CRM (CSV)'] },
+        { label: 'Bronze', items: ['Raw load', 'As-is from source'] },
+        { label: 'Silver', items: ['Cleansing', 'Standardisation', 'Normalisation'] },
+        { label: 'Gold', items: ['Fact tables', 'Dimension tables', 'Star schema'] },
+        { label: 'Analytics', items: ['Customers', 'Products', 'Sales trends'] },
+      ],
+      implementation: [
+        'Bronze layer: raw CSV data from both source systems is loaded into SQL Server without transformation, preserving the original data.',
+        'Silver layer: data is cleansed, standardised and normalised, resolving inconsistencies between ERP and CRM records.',
+        'Gold layer: business-ready fact and dimension tables arranged as a star schema for reporting.',
+        'ETL pipelines load the ERP and CRM source data and move it through the layers, cleaning, standardising and integrating it along the way.',
+        'SQL views on top of the Gold layer cover customer behaviour, product performance and sales trends.',
+        'The data model and the process are documented in the repository (docs/), with scripts, datasets and tests in separate folders.',
+      ],
+      features: [
+        'Medallion architecture with clear layer responsibilities',
+        'Integration of two independent source systems',
+        'Data cleansing and standardisation in T-SQL',
+        'Star-schema data model (facts and dimensions)',
+        'SQL-based analytical reporting',
+        'Documented data model',
+      ],
+      challenges: [
+        {
+          challenge: 'ERP and CRM data use different formats and conventions for the same entities.',
+          solution: 'A Silver layer standardises and normalises both sources before they are combined.',
+        },
+        {
+          challenge: 'Raw transactional tables are awkward to analyse directly.',
+          solution: 'The Gold layer reshapes data into a star schema with fact and dimension tables.',
+        },
+        {
+          challenge: 'Keeping transformations traceable back to the source.',
+          solution: 'The Bronze layer keeps the raw data untouched, so every Silver and Gold record can be traced back.',
+        },
+      ],
+      outcomes: [
+        'A working three-layer warehouse in SQL Server built from ERP and CRM sources.',
+        'A documented star-schema model ready for reporting and BI tools.',
+        'SQL analyses of customers, products and sales built on the Gold layer.',
+      ],
+      future: [
+        'Track history with slowly changing dimensions (the current scope loads the latest dataset only).',
+        'Automate and schedule the layer loads.',
+        'Connect a BI dashboard to the Gold layer.',
+      ],
+    },
+  },
+]
