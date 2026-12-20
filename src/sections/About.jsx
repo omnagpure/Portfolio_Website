@@ -33,8 +33,8 @@ export default function About() {
         <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
           <p>
             I'm a final-year AI & ML engineering student from Pune. I like finishing things: my projects end up as apps
-            people can open, not notebooks. The latest are a prompt-injection detector (a fine-tuned DistilBERT model), a
-            multi-agent research assistant that cites every claim, and Vesper, a BI tool that turns spreadsheets into reports.
+            people can open, not notebooks. The latest are a multi-agent research assistant that cites every claim and Vesper,
+            a BI tool that turns spreadsheets into reports.
           </p>
           <p>
             I work mostly in <span className="font-medium text-fg">Python</span> and{' '}
@@ -42,10 +42,7 @@ export default function About() {
             LangGraph and FastAPI for LLM apps. I practise data structures & algorithms in{' '}
             <span className="font-medium text-fg">C++</span>.
           </p>
-          <p>
-            I'm looking for an internship or entry-level role where I can work on ML or backend systems with people who
-            review my code.
-          </p>
+          <p>Away from the keyboard I go trekking, and back at it I'm usually up too late gaming.</p>
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2">
           {pillars.map(({ Icon, title, text }, i) => {
