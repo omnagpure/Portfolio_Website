@@ -14,7 +14,7 @@ export const projects = [
     title: 'Vesper',
     short: 'Vesper',
     category: 'AI / ML',
-    status: 'Phases 1–8 of 10 complete',
+    status: 'In progress',
     accent: 'from-blue-500 to-violet-500',
     summary:
       'An AI-powered business intelligence platform that turns uploaded business datasets into cleaned data, KPIs, forecasts, anomalies, segments and evidence-backed recommendations.',

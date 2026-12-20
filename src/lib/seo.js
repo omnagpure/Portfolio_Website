@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { profile } from '../data/profile'
 
-const DEFAULT_TITLE = 'Om Nagpure | AI/ML Engineer | Python Developer'
+const DEFAULT_TITLE = 'Om Nagpure · AI/ML Student & Python Developer'
 const DEFAULT_DESC =
-  'Explore the portfolio of Om Nagpure, an Artificial Intelligence and Machine Learning engineering student specializing in Python, machine learning, data engineering and software development, with data structures & algorithms practice in C++.'
+  'Final-year AI & ML student in Pune. Projects include a prompt-injection detector, a multi-agent research assistant and a BI tool that turns spreadsheets into reports.'
 
 function setMeta(selector, attr, value) {
   const el = document.head.querySelector(selector)
