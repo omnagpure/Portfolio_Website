@@ -32,20 +32,19 @@ export default function About() {
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
         <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
           <p>
-            I'm a final-year AI & ML engineering student from Pune who enjoys turning ideas into complete, working applications,
-            not just notebooks. My projects span an end-to-end business intelligence platform, a SQL Server data
-            warehouse and a full-stack community web app.
+            I'm a final-year AI & ML engineering student from Pune. I like finishing things: my projects end up as apps
+            people can open, not notebooks. The latest are a prompt-injection detector (a fine-tuned DistilBERT model), a
+            multi-agent research assistant that cites every claim, and Vesper, a BI tool that turns spreadsheets into reports.
           </p>
           <p>
             I work mostly in <span className="font-medium text-fg">Python</span> and{' '}
-            <span className="font-medium text-fg">SQL</span>, using pandas, scikit-learn and Streamlit for data and ML
-            work, relational databases for storage and analytics, and{' '}
-            <span className="font-medium text-fg">C++</span> for data structures & algorithms practice. I care about clean structure, honest results and
-            code that other people can read and test.
+            <span className="font-medium text-fg">SQL</span>: pandas and scikit-learn for data, Hugging Face for models,
+            LangGraph and FastAPI for LLM apps. I practise data structures & algorithms in{' '}
+            <span className="font-medium text-fg">C++</span>.
           </p>
           <p>
-            Right now I'm going deeper into machine learning and backend
-            development, and learning the software-engineering practices that make projects maintainable.
+            I'm looking for an internship or entry-level role where I can work on ML or backend systems with people who
+            review my code.
           </p>
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2">
