@@ -118,6 +118,27 @@ export const experience = [
   },
   {
     kind: 'personal',
+    title: 'AI Agents: Multi-Agent Research Assistant',
+    org: 'Personal project',
+    link: 'https://multi-agent-research-assistant.omnagpure111.workers.dev/',
+    points: [
+      'Built a LangGraph pipeline of Planner, Researcher, Writer and Critic agents that produces research reports with a source citation on every claim.',
+      'Streamed live agent progress from FastAPI to a Next.js frontend with Server-Sent Events; deployed on Render and Cloudflare.',
+      'Wrote 69 offline tests using a fake LLM and fake web search.',
+    ],
+  },
+  {
+    kind: 'personal',
+    title: 'NLP / LLM Security: Prompt-Injection Detector',
+    org: 'Personal project',
+    link: 'https://huggingface.co/omnagpure/prompt-injection-detector',
+    points: [
+      'Fine-tuned multilingual DistilBERT to flag prompt-injection attacks: 0.957 test F1 vs 0.868 for a TF-IDF baseline, with zero false alarms at ~18 ms per prompt on CPU.',
+      'Ran controlled retraining experiments against a pre-set release rule, and published the model on Hugging Face with a Gradio demo.',
+    ],
+  },
+  {
+    kind: 'personal',
     title: 'Data Engineering: ERP/CRM Data Warehouse',
     org: 'Personal project',
     points: [
