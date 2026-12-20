@@ -32,14 +32,12 @@ export default function About() {
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
         <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
           <p>
-            I'm a final-year AI & ML engineering student from Pune. I like finishing things: my projects end up as apps
-            people can open, not notebooks. The latest are a multi-agent research assistant that cites every claim and Vesper,
+            I like finishing things: my projects end up as apps people can open, not notebooks. The latest are a multi-agent research assistant that cites every claim and Vesper,
             a BI tool that turns spreadsheets into reports.
           </p>
           <p>
             I work mostly in <span className="font-medium text-fg">Python</span> and{' '}
-            <span className="font-medium text-fg">SQL</span>: pandas and scikit-learn for data, Hugging Face for models,
-            LangGraph and FastAPI for LLM apps. I practise data structures & algorithms in{' '}
+            <span className="font-medium text-fg">SQL</span>, and I practise coding problems in{' '}
             <span className="font-medium text-fg">C++</span>.
           </p>
           <p>Away from the keyboard I go trekking, and back at it I'm usually up too late gaming.</p>
