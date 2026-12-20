@@ -105,6 +105,88 @@ export const projects = [
     },
   },
   {
+    slug: 'multi-agent-research-assistant',
+    title: 'Multi-Agent Research Assistant',
+    short: 'Research Assistant',
+    category: 'AI / ML',
+    status: 'Live',
+    accent: 'from-violet-500 to-fuchsia-600',
+    summary:
+      'A multi-agent system built with LangGraph where Planner, Researcher, Writer and Critic agents turn any topic into a short research report in which every claim links to the web page it came from.',
+    problem:
+      'LLM-written reports often sound confident but make up facts and sources. Checking every claim by hand takes longer than doing the research yourself.',
+    stack: ['Python', 'LangGraph', 'FastAPI', 'Next.js', 'Groq LLM', 'TypeScript', 'Tailwind CSS', 'Scikit-learn', 'pytest'],
+    highlights: ['4 cooperating agents', 'Cited, fact-checked reports', 'Live agent progress', 'TF-IDF passage ranking'],
+    github: 'https://github.com/omnagpure/Multi-Agent-Research-Assistant-',
+    demo: 'https://multi-agent-research-assistant.omnagpure111.workers.dev/',
+    caseStudy: {
+      overview:
+        'Type a research topic and four AI agents take it from there: one plans, one researches, one writes and one fact-checks. You watch each step live in the browser, then read a report with numbered, clickable citations or download it as Markdown. The backend is FastAPI on Render and the frontend is a static Next.js site on Cloudflare.',
+      objectives: [
+        'Produce research reports where every factual sentence is backed by a real source.',
+        'Catch made-up citations and unsupported claims before the user sees them.',
+        'Show the agents working in real time instead of a blank loading screen.',
+        'Run on free tiers, with a test suite that works offline.',
+      ],
+      architecture: [
+        { label: 'Frontend', items: ['Next.js static export', 'Cloudflare'] },
+        { label: 'API', items: ['FastAPI on Render', 'Server-Sent Events stream'] },
+        { label: 'LangGraph', items: ['Planner', 'Researcher', 'Writer', 'Critic (revision loop)'] },
+        { label: 'Tools', items: ['DuckDuckGo / Tavily search', 'trafilatura page text', 'TF-IDF ranking'] },
+        { label: 'LLM', items: ['Groq API'] },
+      ],
+      implementation: [
+        'The Planner splits the topic into 3 to 5 focused sub-questions.',
+        'The Researcher searches the web for each sub-question (DuckDuckGo, with Tavily as backup), downloads the pages with httpx, extracts the article text with trafilatura, cuts it into passages and ranks them with scikit-learn TF-IDF and cosine similarity.',
+        'The Writer writes the report using only those passages and puts a numbered citation after every factual sentence.',
+        'The Critic checks the draft in two layers: Python rules catch fake citation numbers, uncited figures and missing sections; an LLM check confirms each passage really says what its sentence claims. Failing drafts go back to the Writer, at most twice.',
+        'All agents share one LangGraph state object, and each agent is a plain function that returns the parts it changed.',
+        'FastAPI streams one Server-Sent Event per agent step, so the Next.js page shows progress live.',
+        'Tests use a fake LLM and fake web search, so the whole suite runs offline with no API key.',
+      ],
+      features: [
+        'Research report from any topic',
+        'Numbered, clickable citations for every claim',
+        'Fact-checking Critic with automatic revisions',
+        'Live view of each agent step and an activity log',
+        'Source list for every report',
+        'Download the report as Markdown',
+        'Evaluation script measuring citation coverage and validity',
+      ],
+      challenges: [
+        {
+          challenge: 'LLMs invent citations and claims that their sources do not support.',
+          solution:
+            'A Critic agent combines exact rule-based checks with an LLM check of each claim against its passage, and sends weak drafts back for revision.',
+        },
+        {
+          challenge: 'A revision loop between agents could run forever.',
+          solution: 'A revision cap ends the loop after two rounds, so every run always finishes.',
+        },
+        {
+          challenge: 'Groq’s free tier allows only 8,000 tokens per minute.',
+          solution:
+            'Prompts are trimmed (each passage shown once, 120-word passages, shorter reports), and the Critic gets the most reasoning budget.',
+        },
+        {
+          challenge: 'Users waiting 1 to 3 minutes for a report with no feedback.',
+          solution: 'Server-Sent Events stream every agent step to the browser as it happens.',
+        },
+      ],
+      outcomes: [
+        'Live at multi-agent-research-assistant.omnagpure111.workers.dev.',
+        'Covered by 69 automated tests that run offline.',
+        'Every claim in a report links back to its source.',
+        'Runs entirely on free tiers: Render, Cloudflare and Groq.',
+      ],
+      future: [
+        'Replace TF-IDF with embeddings or hybrid search so passages match by meaning, not just words.',
+        'Move the in-memory rate limiter to Redis so it works across several servers.',
+        'Publish results from the 10-topic evaluation run.',
+      ],
+    },
+  },
+  {
     slug: 'serviceguru-solutions',
     title: 'ServiceGuru Solutions: Client Business Website',
     short: 'ServiceGuru Solutions',
