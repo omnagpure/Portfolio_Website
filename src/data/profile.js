@@ -11,7 +11,7 @@ export const profile = {
   tagline: 'AI/ML student and Python developer',
   location: 'Pune, Maharashtra, India',
   intro:
-    "AI & ML student in Pune. I'm happiest when a project goes from an idea to something I can click on.",
+    "AI & ML student in Pune. I'm happiest when a project goes from an idea to something I can click on. I mostly work in Python and SQL, and practise DSA in C++.",
   availability: 'Open to internships and entry-level roles',
 
   // Links
