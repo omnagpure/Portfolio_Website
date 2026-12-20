@@ -17,7 +17,7 @@ const pillars = [
   {
     Icon: Lightbulb,
     title: 'How I solve problems',
-    text: 'I sharpen problem solving with DSA in C++. In projects I understand the data first, keep logic modular and testable, and only claim what the evidence supports.',
+    text: 'I practise DSA in C++. In projects I look at the data before modelling anything, and I write tests for the logic so I can change it later without breaking it.',
   },
   {
     Icon: Target,

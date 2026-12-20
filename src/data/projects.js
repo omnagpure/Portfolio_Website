@@ -34,13 +34,6 @@ export const projects = [
     caseStudy: {
       overview:
         'Vesper is an AI business intelligence platform built with Streamlit that takes a business dataset from upload to a finished report. Supply chain is the showcase domain. It runs locally and needs no external AI API or paid service; every number on screen is computed from the uploaded data.',
-      objectives: [
-        'Accept the messy file formats real businesses actually export.',
-        'Make data cleaning transparent and reviewable instead of silent.',
-        'Compute business KPIs and apply forecasting, anomaly detection, segmentation and driver analysis.',
-        'Explain results with rule-based insights that cite their evidence.',
-        'Export shareable PDF and HTML reports.',
-      ],
       architecture: [
         { label: 'Ingestion', items: ['CSV / TSV / TXT', 'XLSX / XLSM / XLS'] },
         { label: 'Cleaning & Semantics', items: ['Data-quality report', 'Reviewable cleaning log', 'Column-role detection'] },
@@ -122,12 +115,6 @@ export const projects = [
     caseStudy: {
       overview:
         'Type a research topic and four AI agents take it from there: one plans, one researches, one writes and one fact-checks. You watch each step live in the browser, then read a report with numbered, clickable citations or download it as Markdown. The backend is FastAPI on Render and the frontend is a static Next.js site on Cloudflare.',
-      objectives: [
-        'Produce research reports where every factual sentence is backed by a real source.',
-        'Catch made-up citations and unsupported claims before the user sees them.',
-        'Show the agents working in real time instead of a blank loading screen.',
-        'Run on free tiers, with a test suite that works offline.',
-      ],
       architecture: [
         { label: 'Frontend', items: ['Next.js static export', 'Cloudflare'] },
         { label: 'API', items: ['FastAPI on Render', 'Server-Sent Events stream'] },
@@ -204,12 +191,6 @@ export const projects = [
     caseStudy: {
       overview:
         'A small, fast classifier that sits in front of an LLM app as a first line of defence. It was trained on the deepset/prompt-injections dataset (English and German with some French), compared against a TF-IDF baseline, and wrapped in a Gradio demo that shows the verdict, the probability and the words that drove it. The model is published on Hugging Face and the demo runs locally on CPU.',
-      objectives: [
-        'Classify a prompt as safe or injection before it reaches an LLM.',
-        'Beat a classical TF-IDF baseline, measured on an untouched test split.',
-        'Stay fast enough on CPU to screen every request.',
-        'Be honest about where it fails, with a stress test and documented limitations.',
-      ],
       architecture: [
         { label: 'Data', items: ['deepset/prompt-injections', '546 train / 116 test', 'Stratified validation split'] },
         { label: 'Baseline', items: ['TF-IDF word + char n-grams', 'Logistic Regression'] },
@@ -277,18 +258,6 @@ export const projects = [
     caseStudy: {
       overview:
         'ServiceGuru Solutions offers solar maintenance, AC, electrical, fabrication, civil, plumbing and painting services. I built and published its website, which presents every service, answers common questions and lets customers request a booking online. It is live on the client’s own domain and hosted on Hostinger.',
-      objectives: [
-        'Present all of the client’s services clearly, each with its own page.',
-        'Make it easy for customers to get in touch: booking form, phone, WhatsApp and email.',
-        'Work well on phones, tablets and desktops.',
-        'Publish the site on a live custom domain.',
-      ],
-      architecture: [
-        { label: 'Pages', items: ['Home', 'Service pages', 'About, Careers, Contact'] },
-        { label: 'Frontend', items: ['React + React Router', 'Tailwind CSS', 'Built with Vite'] },
-        { label: 'Integrations', items: ['EmailJS booking form', 'WhatsApp & tel: links', 'Google Analytics'] },
-        { label: 'Hosting', items: ['Hostinger', 'Custom domain + HTTPS'] },
-      ],
       implementation: [
         'Single-page application in React with React Router for the home, about, careers, contact and per-service pages.',
         'Styled with Tailwind CSS using a mobile-first, responsive layout.',
@@ -296,14 +265,6 @@ export const projects = [
         'Booking form (name, phone, service, message) that sends requests by email through EmailJS, so no backend server is needed.',
         'Floating WhatsApp button and click-to-call phone links for quick contact on mobile.',
         'Google Analytics added to track visits; the production build is deployed to Hostinger on the client’s domain.',
-      ],
-      features: [
-        'Rotating hero banner for each main service',
-        'Service cards with dedicated pages for 7 services',
-        'Online “Book Best Service” request form',
-        'WhatsApp button, click-to-call and email links',
-        '“Why Choose Us”, customer reviews and FAQ sections',
-        'Fully responsive on phones, tablets and desktops',
       ],
       challenges: [
         {
@@ -343,11 +304,6 @@ export const projects = [
     caseStudy: {
       overview:
         'Zombified is a community website where users write and share zombie stories. Readers can browse Popular, New, Top and Following feeds, filter by tags, search, and react with comments and likes. It is a TypeScript Next.js application backed by Supabase and deployed to Cloudflare Workers, using only free tiers.',
-      objectives: [
-        'Give writers a simple, atmospheric place to publish and read stories.',
-        'Build a real full-stack app with authentication, a relational database and social features.',
-        'Deploy globally at zero hosting cost.',
-      ],
       architecture: [
         { label: 'Client', items: ['Next.js App Router', 'Tailwind CSS'] },
         { label: 'Edge', items: ['Cloudflare Workers', 'OpenNext adapter', 'Session refresh proxy'] },
@@ -368,16 +324,6 @@ export const projects = [
         'Comments, likes and author follows',
         'Reading-time estimates and community stats',
         'Sign-in, plus privacy, terms, contact and support pages',
-      ],
-      challenges: [
-        {
-          challenge: 'Running a server-rendered Next.js app without paying for a server.',
-          solution: 'The OpenNext adapter builds the app for Cloudflare Workers, which runs it on the free tier.',
-        },
-        {
-          challenge: 'Keeping authentication sessions valid across server and client rendering.',
-          solution: 'Dedicated browser and server Supabase clients plus a proxy that refreshes sessions on each request.',
-        },
       ],
       outcomes: [
         'Live and publicly accessible at zombified.zdiary.workers.dev.',
@@ -404,12 +350,6 @@ export const projects = [
     caseStudy: {
       overview:
         'A warehouse that consolidates ERP and CRM CSV exports into a single analytical model in SQL Server, then answers business questions about customer behaviour, product performance and sales trends with SQL.',
-      objectives: [
-        'Ingest raw ERP and CRM CSV files into SQL Server.',
-        'Cleanse, standardise and integrate the two sources.',
-        'Model the result as a star schema that is easy to query.',
-        'Use SQL analytics to produce business insights.',
-      ],
       architecture: [
         { label: 'Sources', items: ['ERP (CSV)', 'CRM (CSV)'] },
         { label: 'Bronze', items: ['Raw load', 'As-is from source'] },
@@ -424,14 +364,6 @@ export const projects = [
         'ETL pipelines load the ERP and CRM source data and move it through the layers, cleaning, standardising and integrating it along the way.',
         'SQL views on top of the Gold layer cover customer behaviour, product performance and sales trends.',
         'The data model and the process are documented in the repository (docs/), with scripts, datasets and tests in separate folders.',
-      ],
-      features: [
-        'Medallion architecture with clear layer responsibilities',
-        'Integration of two independent source systems',
-        'Data cleansing and standardisation in T-SQL',
-        'Star-schema data model (facts and dimensions)',
-        'SQL-based analytical reporting',
-        'Documented data model',
       ],
       challenges: [
         {

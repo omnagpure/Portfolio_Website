@@ -3,7 +3,6 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import ScrollProgress from './components/ScrollProgress'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import NotFound from './pages/NotFound'
@@ -31,7 +30,6 @@ function ScrollManager() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <ScrollProgress />
       <ScrollManager />
       <Navbar />
       <main id="main">

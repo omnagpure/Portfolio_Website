@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Wrench, Lightbulb } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react'
 import { projects } from '../data/projects'
 import { getProjectImages } from '../lib/assets'
 import { useSeo } from '../lib/seo'
@@ -90,14 +90,11 @@ export default function ProjectDetail() {
         </div>
 
         <div className="mt-14 space-y-14">
-          <Block n={++n} title="Project overview">
+          <Block n={++n} title="Overview">
             <p>{cs.overview}</p>
           </Block>
-          <Block n={++n} title="Problem statement">
+          <Block n={++n} title="The problem">
             <p>{p.problem}</p>
-          </Block>
-          <Block n={++n} title="Objectives">
-            <Bullets items={cs.objectives} />
           </Block>
           <Block n={++n} title="Technology stack">
             <ul className="flex flex-wrap gap-2">
@@ -108,22 +105,19 @@ export default function ProjectDetail() {
               ))}
             </ul>
           </Block>
-          <Block n={++n} title="System architecture">
-            <ArchitectureDiagram stages={cs.architecture} title={p.short} />
-          </Block>
-          <Block n={++n} title="Implementation details">
+          {cs.architecture?.length > 0 && (
+            <Block n={++n} title="Architecture">
+              <ArchitectureDiagram stages={cs.architecture} title={p.short} />
+            </Block>
+          )}
+          <Block n={++n} title="How it works">
             <Bullets items={cs.implementation} />
           </Block>
-          <Block n={++n} title="Core features">
-            <ul className="grid gap-2.5 sm:grid-cols-2">
-              {cs.features.map((f) => (
-                <li key={f} className="card flex gap-3 p-3.5 text-sm text-fg">
-                  <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </Block>
+          {cs.features?.length > 0 && (
+            <Block n={++n} title="Features">
+              <Bullets items={cs.features} />
+            </Block>
+          )}
           {shots.length > 0 && (
             <Block n={++n} title="Screenshots">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -136,30 +130,22 @@ export default function ProjectDetail() {
               </div>
             </Block>
           )}
-          <Block n={++n} title="Challenges & solutions">
-            <div className="space-y-4">
-              {cs.challenges.map((c) => (
-                <div key={c.challenge} className="card grid gap-4 p-5 sm:grid-cols-2">
-                  <div>
-                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                      <Wrench size={14} aria-hidden="true" /> Challenge
-                    </p>
-                    <p className="mt-2 text-sm text-fg">{c.challenge}</p>
+          {cs.challenges?.length > 0 && (
+            <Block n={++n} title="What was hard">
+              <div className="space-y-5">
+                {cs.challenges.map((c) => (
+                  <div key={c.challenge}>
+                    <p className="font-medium text-fg">{c.challenge}</p>
+                    <p className="mt-1">{c.solution}</p>
                   </div>
-                  <div>
-                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                      <Lightbulb size={14} aria-hidden="true" /> Solution
-                    </p>
-                    <p className="mt-2 text-sm">{c.solution}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Block>
-          <Block n={++n} title="Results & outcomes">
+                ))}
+              </div>
+            </Block>
+          )}
+          <Block n={++n} title="Results">
             <Bullets items={cs.outcomes} />
           </Block>
-          <Block n={++n} title="Future improvements">
+          <Block n={++n} title="What's next">
             <Bullets items={cs.future} />
           </Block>
           <Block n={++n} title="Source & demo">

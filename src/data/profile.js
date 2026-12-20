@@ -8,7 +8,6 @@
 export const profile = {
   name: 'Om Nagpure',
   firstName: 'Om',
-  headline: 'AI/ML Engineering Student | Python Developer | Aspiring Software Engineer',
   tagline: 'AI/ML student and Python developer',
   location: 'Pune, Maharashtra, India',
   intro:
@@ -96,19 +95,18 @@ export const certifications = [
 ]
 
 export const currentlyLearning = [
-  { topic: 'Data Structures & Algorithms', note: 'Regular problem solving in C++ (STL, complexity analysis)' },
-  { topic: 'Advanced Python', note: 'Typing, testing, packaging and clean architecture' },
-  { topic: 'SQL', note: 'Window functions, query tuning and data modelling' },
-  { topic: 'Machine Learning', note: 'Model evaluation, validation and feature engineering' },
-  { topic: 'Backend Development', note: 'REST APIs with FastAPI, auth and databases' },
-  { topic: 'Software Engineering', note: 'Design, version control and maintainable code' },
+  { topic: 'Data Structures & Algorithms', note: 'Problem solving in C++ with the STL' },
+  { topic: 'Advanced Python', note: 'Type hints, pytest and ruff, the way Vesper is written' },
+  { topic: 'SQL', note: 'Window functions and data modelling, after building the data warehouse' },
+  { topic: 'Transformers', note: 'Fine-tuning and evaluating models with Hugging Face, after the injection detector' },
+  { topic: 'Backend Development', note: 'FastAPI and streaming responses, as in the research assistant' },
 ]
 
 // Kind: 'personal' | 'freelance' | 'academic' | 'professional'
 export const experience = [
   {
     kind: 'personal',
-    title: 'Builder: Vesper (AI Business Intelligence)',
+    title: 'Vesper, an AI business intelligence tool',
     org: 'Personal project',
     points: [
       'Designed and built a modular Streamlit + pandas analytics application, from ingestion and cleaning through forecasting, anomaly detection and reporting.',
@@ -118,7 +116,7 @@ export const experience = [
   },
   {
     kind: 'personal',
-    title: 'AI Agents: Multi-Agent Research Assistant',
+    title: 'Multi-Agent Research Assistant',
     org: 'Personal project',
     link: 'https://multi-agent-research-assistant.omnagpure111.workers.dev/',
     points: [
@@ -129,7 +127,7 @@ export const experience = [
   },
   {
     kind: 'personal',
-    title: 'NLP / LLM Security: Prompt-Injection Detector',
+    title: 'Prompt-Injection Detector',
     org: 'Personal project',
     link: 'https://huggingface.co/omnagpure/prompt-injection-detector',
     points: [
@@ -139,7 +137,7 @@ export const experience = [
   },
   {
     kind: 'personal',
-    title: 'Data Engineering: ERP/CRM Data Warehouse',
+    title: 'ERP/CRM Data Warehouse',
     org: 'Personal project',
     points: [
       'Built a SQL Server warehouse on Medallion (Bronze/Silver/Gold) architecture from ERP and CRM CSV sources.',
@@ -148,7 +146,7 @@ export const experience = [
   },
   {
     kind: 'personal',
-    title: 'Full-Stack Web: Zombified',
+    title: 'Zombified, a story community site',
     org: 'Personal project',
     points: [
       'Built and launched a community platform for writing and sharing stories with Next.js, Tailwind CSS and Supabase, deployed on Cloudflare Workers.',
@@ -156,7 +154,7 @@ export const experience = [
   },
   {
     kind: 'freelance',
-    title: 'Website Development',
+    title: 'Client website',
     org: 'ServiceGuru Solutions',
     link: 'https://www.servicegurusolutions.com',
     points: [
