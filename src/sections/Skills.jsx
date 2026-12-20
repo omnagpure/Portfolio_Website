@@ -12,7 +12,6 @@ export default function Skills() {
       id="skills"
       eyebrow="Technical skills"
       title="Tools I build with"
-      intro="Grouped by area. No made-up percentages, just the technologies I use in my projects and coursework."
       className="section-tint"
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

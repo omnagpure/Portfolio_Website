@@ -14,7 +14,6 @@ export default function Projects() {
       id="projects"
       eyebrow="Featured projects"
       title="Things I've built"
-      intro="Each project has a full case study covering the problem, architecture, implementation, challenges and next steps."
     >
       <div role="tablist" aria-label="Filter projects by category" className="mb-8 flex flex-wrap gap-2">
         {available.map((c) => (

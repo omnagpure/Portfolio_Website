@@ -28,7 +28,7 @@ const pillars = [
 
 export default function About() {
   return (
-    <Section id="about" eyebrow="About me" title="Code. Create. Innovate.">
+    <Section id="about" eyebrow="About" title="A bit about me">
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
         <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
           <p>

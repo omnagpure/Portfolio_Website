@@ -9,10 +9,10 @@ export const profile = {
   name: 'Om Nagpure',
   firstName: 'Om',
   headline: 'AI/ML Engineering Student | Python Developer | Aspiring Software Engineer',
-  roles: ['AI/ML Engineering Student', 'Python Developer', 'Aspiring Software Engineer'],
+  tagline: 'AI/ML student and Python developer',
   location: 'Pune, Maharashtra, India',
   intro:
-    "I'm an Artificial Intelligence and Machine Learning engineering student passionate about building intelligent applications and practical software solutions. I enjoy working with Python, machine learning, databases and software development to solve real-world problems, and I practise data structures & algorithms in C++.",
+    "I'm a final-year AI & ML student who likes taking a model all the way to something people can use. Recently that's been a prompt-injection detector, a multi-agent research assistant and a BI tool that turns spreadsheets into reports. Mostly Python and SQL, with C++ for DSA practice.",
   availability: 'Open to internships and entry-level roles',
 
   // Links

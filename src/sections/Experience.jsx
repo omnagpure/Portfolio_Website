@@ -17,7 +17,6 @@ export default function Experience() {
       id="experience"
       eyebrow="Experience"
       title="Practical experience"
-      intro="Hands-on work outside the classroom, each entry labelled as personal, academic, freelance or professional."
       className="section-tint"
     >
       <div className="grid gap-5 md:grid-cols-2">

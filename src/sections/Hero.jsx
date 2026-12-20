@@ -1,33 +1,9 @@
-import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight, Download, MapPin, Send } from 'lucide-react'
 import { profile } from '../data/profile'
 import { photoUrl, resumeUrl, resumeFileName } from '../lib/assets'
 import { socialLinks } from '../lib/social'
 import EmailLink from '../components/EmailLink'
-
-function RotatingRole() {
-  const reduce = useReducedMotion()
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (reduce) return
-    const t = setInterval(() => setI((n) => (n + 1) % profile.roles.length), 2600)
-    return () => clearInterval(t)
-  }, [reduce])
-  return (
-    <span className="relative inline-block h-[1.35em] overflow-hidden align-bottom">
-      <motion.span
-        key={i}
-        initial={reduce ? false : { y: '100%', opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="block text-gradient"
-      >
-        {profile.roles[i]}
-      </motion.span>
-    </span>
-  )
-}
 
 const fade = (d) => ({
   initial: { opacity: 0, y: 16 },
@@ -58,8 +34,8 @@ export default function Hero() {
           <motion.h1 {...fade(0.08)} className="font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
             Hi, I'm {profile.name}
           </motion.h1>
-          <motion.p {...fade(0.16)} className="mt-4 font-display text-xl font-medium sm:text-2xl">
-            <RotatingRole />
+          <motion.p {...fade(0.16)} className="mt-4 font-display text-xl font-medium text-muted sm:text-2xl">
+            {profile.tagline}
           </motion.p>
           <motion.p {...fade(0.24)} className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             {profile.intro}
@@ -117,7 +93,6 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-[340px]"
         >
-          <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent to-accent-2 opacity-15 blur-2xl dark:opacity-5" aria-hidden="true" />
           <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-line bg-surface p-2">
             {photoUrl ? (
               <img src={photoUrl} alt={`Portrait of ${profile.name}`} className="h-full w-full rounded-[1.6rem] object-cover" fetchPriority="high" />
