@@ -44,6 +44,15 @@ export default function ProjectDetail() {
   const cs = p.caseStudy
   const shots = getProjectImages(p.slug)
   const next = projects[(idx + 1) % projects.length]
+  const demoLink = p.demo ? (
+    <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-live">
+      <LiveDot /> Visit Live Site <ExternalLink size={16} />
+    </a>
+  ) : p.setup && (
+    <a href={p.setup} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+      Run locally <ExternalLink size={16} />
+    </a>
+  )
   let n = 0
 
   return (
@@ -67,17 +76,13 @@ export default function ProjectDetail() {
           <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{p.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{p.summary}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            {p.demo && (
-              <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-live">
-                <LiveDot /> Visit Live Site <ExternalLink size={16} />
-              </a>
-            )}
+            {demoLink}
             {p.github && (
               <a href={p.github} target="_blank" rel="noopener noreferrer" className={`btn ${p.demo ? 'btn-ghost' : 'btn-primary'}`}>
                 <GithubIcon size={16} /> GitHub Repository
               </a>
             )}
-            {!p.demo && (
+            {!demoLink && (
               <span className="btn btn-ghost cursor-default opacity-70" title="No public deployment yet">
                 Live demo coming soon
               </span>
@@ -121,9 +126,15 @@ export default function ProjectDetail() {
           {shots.length > 0 && (
             <Block n={++n} title="Screenshots">
               <div className="grid gap-4 sm:grid-cols-2">
-                {shots.map((s) => (
-                  <a key={s.src} href={s.src} target="_blank" rel="noopener noreferrer" className="card card-hover block overflow-hidden">
-                    <img src={s.src} alt={`${p.short}: ${s.alt}`} loading="lazy" decoding="async" className="w-full" />
+                {shots.map((s, i) => (
+                  <a
+                    key={s.src}
+                    href={s.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`card card-hover block self-start overflow-hidden ${cs.wideFirstScreenshot && i === 0 ? 'sm:col-span-2' : ''}`}
+                  >
+                    <img src={s.src} alt={`${p.short}: ${s.alt}`} loading="lazy" decoding="async" className="max-h-[36rem] w-full object-contain" />
                     <span className="block px-3 py-2 text-xs capitalize text-muted">{s.alt}</span>
                   </a>
                 ))}
@@ -155,11 +166,7 @@ export default function ProjectDetail() {
                   <GithubIcon size={16} /> {p.github.replace('https://github.com/', '')}
                 </a>
               )}
-              {p.demo ? (
-                <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-live">
-                  <LiveDot /> Visit Live Site <ExternalLink size={16} />
-                </a>
-              ) : (
+              {demoLink || (
                 <p className="self-center text-sm">A public live demo is not available yet.</p>
               )}
             </div>

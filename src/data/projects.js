@@ -10,6 +10,61 @@ export const categories = ['All', 'AI / ML', 'Data Engineering', 'Web Developmen
 
 export const projects = [
   {
+    slug: 'resolvedesk',
+    title: 'ResolveDesk',
+    short: 'ResolveDesk',
+    category: 'Web Development',
+    status: 'Local demo',
+    accent: 'from-blue-600 to-indigo-600',
+    summary:
+      'A MERN dashboard for tracking IT incidents. Assign tickets, set priorities and follow each issue through to resolution.',
+    problem:
+      'When several incidents arrive at once, a support team needs to see which ones are urgent, who owns each ticket and what still needs attention.',
+    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Mongoose', 'Vite', 'Supertest', 'Playwright', 'GitHub Actions'],
+    highlights: ['Ticket assignment', 'Search and filters', 'Queue totals', 'Retry failed edits'],
+    github: 'https://github.com/omnagpure/ResolveDesk',
+    demo: '',
+    setup: 'https://github.com/omnagpure/ResolveDesk#quick-start',
+    caseStudy: {
+      overview:
+        'I built ResolveDesk as a single-user demo for small IT teams. For example, if a VPN keeps disconnecting, you can log the issue, assign it to a technician and track it from Open to Resolved. The demo runs locally with sample data and has no sign-in or access controls.',
+      architecture: [
+        { label: 'Dashboard', items: ['React and Vite', 'Ticket form', 'Search and filters'] },
+        { label: 'REST API', items: ['Node.js and Express', 'Request validation', 'Ticket updates'] },
+        { label: 'Storage', items: ['MongoDB and Mongoose', 'Ticket records', 'Status totals'] },
+      ],
+      implementation: [
+        'The React form and Express API share one JavaScript module for field limits, priorities and valid statuses.',
+        'Express checks each edit before Mongoose saves it to MongoDB. The server controls ticket IDs and timestamps.',
+        'After a save, React requests the filtered list and the dashboard totals in parallel. MongoDB counts tickets by status across the entire queue.',
+      ],
+      features: [
+        'Create, assign, edit and resolve tickets on desktop or mobile.',
+        'Search titles and descriptions, then narrow the results by priority and status.',
+        'Retry failed saves and confirm before discarding edits or deleting a ticket.',
+      ],
+      wideFirstScreenshot: true,
+      challenges: [
+        {
+          challenge: 'An older search could finish late and replace the results for a newer query.',
+          solution: 'The dashboard waits 250 ms after the last keystroke and cancels outdated requests.',
+        },
+        {
+          challenge: 'A failed save could cost someone a detailed incident report.',
+          solution: 'The form keeps the draft open. A Playwright test interrupts a save, retries it and reopens the ticket to verify the changes.',
+        },
+      ],
+      outcomes: [
+        'All 20 backend tests passed, covering validation, ticket updates, persistence, filters and counts.',
+        'Playwright verified the desktop and mobile workflows, including recovery from a failed save.',
+      ],
+      future: [
+        'Add accounts and role-based permissions before opening the app to a team.',
+        'Add pagination and indexed search for larger queues.',
+      ],
+    },
+  },
+  {
     slug: 'vesper',
     title: 'Vesper',
     short: 'Vesper',
