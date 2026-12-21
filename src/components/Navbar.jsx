@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import ModeSwitch from "./ModeSwitch";
 import { resumeUrl, resumeFileName } from "../lib/assets";
 
 const navLinks = [
@@ -112,7 +113,7 @@ export default function Navbar() {
             aria-label="Om Nagpure, home"
             onClick={() => setOpen(false)}
           >
-            Om <span className="text-gradient">Nagpure</span>
+            Om <span className="text-gradient max-[380px]:hidden">Nagpure</span>
           </Link>
 
           <ul className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 shadow-sm backdrop-blur lg:flex">
@@ -128,7 +129,7 @@ export default function Navbar() {
                 )}
                 <NavA
                   {...l}
-                  className={`relative block rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                  className={`relative block rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-4 ${
                     current === l.id
                       ? "text-[var(--fill-text)]"
                       : "text-muted hover:text-fg"
@@ -138,7 +139,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {resumeUrl && (
               <a
                 href={resumeUrl}
@@ -148,6 +149,7 @@ export default function Navbar() {
                 <Download size={16} /> Resume
               </a>
             )}
+            <ModeSwitch closeMenu={() => setOpen(false)} />
             <ThemeToggle />
             <button
               type="button"
