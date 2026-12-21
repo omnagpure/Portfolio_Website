@@ -25,7 +25,7 @@ export default function Hero() {
         <div>
           <motion.p {...fade(0)} className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
             {profile.availability}
@@ -44,16 +44,20 @@ export default function Hero() {
             <MapPin size={15} /> {profile.location}
           </motion.p>
 
-          <motion.div {...fade(0.34)} className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-primary">
+          <motion.div
+            {...fade(0.34)}
+            className="mt-8 grid grid-cols-2 gap-3 max-sm:*:justify-center max-sm:*:px-2! max-sm:*:text-sm sm:flex sm:flex-wrap"
+          >
+            <a href="#projects" className="btn btn-primary col-span-2">
               View Projects <ArrowRight size={16} />
             </a>
             {resumeUrl && (
-              <a href={resumeUrl} download={resumeFileName} className="btn btn-teal">
-                <Download size={16} /> Download Resume
+              <a href={resumeUrl} download={resumeFileName} className="btn btn-teal" aria-label="Download Resume">
+                <Download size={16} />
+                <span><span className="hidden sm:inline">Download </span>Resume</span>
               </a>
             )}
-            <a href="#contact" className="btn btn-amber">
+            <a href="#contact" className={`btn btn-amber ${resumeUrl ? '' : 'col-span-2'}`}>
               <Send size={16} /> Contact Me
             </a>
           </motion.div>
