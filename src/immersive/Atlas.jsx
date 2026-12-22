@@ -8,6 +8,7 @@ import { photoUrl } from '../lib/assets'
 import Instrument from './Instruments'
 import Room from './Experience'
 import Chapter from './Chapter'
+import SoundButton from './SoundButton'
 import portrait from './om-ink.png'
 import './atlas.css'
 
@@ -96,7 +97,7 @@ function Illustration({ index, select, open, paused }) {
   )
 }
 
-export default function Atlas({ origin, onExit }) {
+export default function Atlas({ origin, onExit, soundtrack }) {
   const dialog = useRef(null)
   const board = useRef(null)
   const [index, setIndex] = useState(0)
@@ -108,6 +109,7 @@ export default function Atlas({ origin, onExit }) {
   const touch = useRef(null)
   const current = sections[index - 1]
   const blocked = reading || room
+  const soundButton = soundtrack && <SoundButton soundtrack={soundtrack} />
 
   useLayoutEffect(() => {
     const panel = dialog.current
@@ -196,6 +198,7 @@ export default function Atlas({ origin, onExit }) {
             <span>{profile.name}<small>AI / ML · Python developer</small></span>
           </button>
           <div className="atlas-controls">
+            {soundButton}
             <button onClick={() => setPause(!paused)} aria-label={paused ? 'Play motion' : 'Pause motion'} title={paused ? 'Play motion' : 'Pause motion'}>
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
@@ -243,8 +246,8 @@ export default function Atlas({ origin, onExit }) {
           </div>
         </footer>
       </div>
-      {reading && <Chapter sections={sections} index={index} select={setIndex} close={() => setReading(false)} />}
-      {room && <Room origin="50% 50%" onExit={() => setRoom(false)} returnLabel="Illustration" />}
+      {reading && <Chapter sections={sections} index={index} select={setIndex} close={() => setReading(false)} soundButton={soundButton} />}
+      {room && <Room origin="50% 50%" onExit={() => setRoom(false)} returnLabel="Illustration" soundtrack={soundtrack} />}
     </dialog>
   )
 }

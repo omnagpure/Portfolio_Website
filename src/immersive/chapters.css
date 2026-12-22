@@ -34,6 +34,7 @@
 .chapter-head nav { margin-inline: auto; gap: 3px; }
 .chapter-head button, .chapter-foot button, .paper-filters button, .paper-actions button { text-transform: inherit; }
 .chapter-head button { min-height: 40px; white-space: nowrap; }
+.chapter-head nav + button { min-width: 36px; justify-content: center; }
 .chapter-head kbd { padding: 2px 5px; border: 1px solid var(--rule); font-size: 10px; }
 .chapter-head nav button { padding: 0 10px; border: 1px solid transparent; }
 .chapter-head nav b, .chapter-inner small, .paper-filters b { color: var(--blue); }
@@ -273,7 +274,7 @@
 }
 @media (max-width: 600px) {
   .chapter-head { padding-inline: 14px; }
-  .chapter-head > button { padding-right: 10px; border-right: 1px solid var(--rule); }
+  .chapter-head > button:first-child { padding-right: 10px; border-right: 1px solid var(--rule); }
   .chapter-head nav { scrollbar-width: none; }
   .chapter-title h1 { font-size: 15vw; }
   .project-row { grid-template-columns: 24px 1fr 24px; gap: 8px; }

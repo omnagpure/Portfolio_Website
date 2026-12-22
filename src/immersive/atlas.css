@@ -381,6 +381,9 @@
   .atlas-controls .atlas-exit { padding: 0; }
   .atlas-corners { inset: 9px; }
 }
+@media (max-width: 350px) {
+  .atlas-name span { display: none; }
+}
 @media (max-height: 710px) and (max-aspect-ratio: 1/1) {
   .atlas { --size: min(95vw, 45dvh); }
   .atlas-scene { top: 35%; }

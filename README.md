@@ -16,6 +16,8 @@ I'm Om Nagpure, an engineering student in Pune, India. I focus on AI and machine
 
 The homepage lets you filter projects by category and open case studies such as [ResolveDesk](https://omnagpure.omnagpure111.workers.dev/projects/resolvedesk). Select **Immersive** to explore an illustrated version of the portfolio, then select the monitor icon to enter the 3D room.
 
+Immersive mode plays [the local soundtrack](src/assets/audio/back-in-black.mp3) on repeat at 8% volume. Use the speaker button to mute or resume it. Playback pauses while another track plays in the 3D room or the tab is hidden, and stops when you return to Professional mode.
+
 | Project case study | Immersive view | Interactive 3D room |
 | :---: | :---: | :---: |
 | [![ResolveDesk case study and incident dashboard](docs/screenshots/project.jpg)](docs/screenshots/project.jpg) | [![Illustrated portrait surrounded by tools for exploring the portfolio](docs/screenshots/immersive.jpg)](docs/screenshots/immersive.jpg) | [![Nighttime desk scene with a virtual desktop and interactive objects](docs/screenshots/room.jpg)](docs/screenshots/room.jpg) |

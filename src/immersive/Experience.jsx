@@ -13,6 +13,7 @@ import {
   Music,
 } from 'lucide-react'
 import Desktop from './Desktop'
+import SoundButton from './SoundButton'
 import { usePlayer } from './player'
 import './experience.css'
 
@@ -94,7 +95,7 @@ function Room({ inside, select, day, paused }) {
   )
 }
 
-export default function Experience({ origin, onExit, returnLabel = 'Professional' }) {
+export default function Experience({ origin, onExit, returnLabel = 'Professional', soundtrack }) {
   const dialog = useRef(null)
   const exit = useRef(null)
   const [inside, setInside] = useState(false)
@@ -104,6 +105,12 @@ export default function Experience({ origin, onExit, returnLabel = 'Professional
   const [pause, setPause] = useState(null)
   const paused = Boolean(pause ?? reduced)
   const player = usePlayer()
+
+  useEffect(() => {
+    if (!player.playing || !soundtrack) return
+    soundtrack.setRoomPlaying(true)
+    return () => soundtrack.setRoomPlaying(false)
+  }, [player.playing, soundtrack])
 
   useLayoutEffect(() => {
     const panel = dialog.current
@@ -171,6 +178,7 @@ export default function Experience({ origin, onExit, returnLabel = 'Professional
           </div>
         )}
         <div className="studio-tools">
+          {soundtrack && !player.playing && <SoundButton soundtrack={soundtrack} />}
           <button
             title="Music player"
             aria-label="Music player"

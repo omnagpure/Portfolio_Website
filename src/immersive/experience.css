@@ -919,6 +919,9 @@
     font-size: 16px;
   }
 }
+@media (max-width: 350px) {
+  .studio-back { padding: 0 3px; }
+}
 @media (max-height: 510px) {
   .studio-bar {
     height: 52px;

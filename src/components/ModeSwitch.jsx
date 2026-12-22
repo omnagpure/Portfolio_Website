@@ -1,11 +1,14 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LoaderCircle, Aperture } from 'lucide-react'
+import { startSoundtrack } from '../immersive/soundtrack'
 
 export default function ModeSwitch({ closeMenu }) {
   const [scene, setScene] = useState(null)
   const [status, setStatus] = useState('idle')
   const trigger = useRef(null)
+  const soundtrack = useRef(null)
+  useEffect(() => () => soundtrack.current?.stop(), [])
 
   async function enter(event) {
     if (status === 'loading') return
@@ -13,16 +16,21 @@ export default function ModeSwitch({ closeMenu }) {
     const origin = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`
     closeMenu()
     setStatus('loading')
+    // Start within the click so mobile browsers retain the user gesture.
+    soundtrack.current = startSoundtrack()
     try {
       const { default: Experience } = await import('../immersive/Atlas')
-      setScene({ Experience, origin })
+      setScene({ Experience, origin, soundtrack: soundtrack.current })
       setStatus('idle')
     } catch {
+      soundtrack.current?.stop()
       setStatus('error')
     }
   }
 
   function leave() {
+    soundtrack.current?.stop()
+    soundtrack.current = null
     setScene(null)
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }))
   }
@@ -62,7 +70,10 @@ export default function ModeSwitch({ closeMenu }) {
           Couldn’t load immersive view. Try again or refresh the page.
         </p>
       )}
-      {scene && createPortal(<scene.Experience origin={scene.origin} onExit={leave} />, document.body)}
+      {scene && createPortal(
+        <scene.Experience origin={scene.origin} soundtrack={scene.soundtrack} onExit={leave} />,
+        document.body,
+      )}
     </>
   )
 }

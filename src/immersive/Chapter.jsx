@@ -16,7 +16,7 @@ const views = {
   contact: ContactDesk,
 }
 
-export default function Chapter({ sections, index, select, close }) {
+export default function Chapter({ sections, index, select, close, soundButton }) {
   const ref = useRef(null)
   const heading = useRef(null)
   const section = sections[index - 1]
@@ -47,6 +47,7 @@ export default function Chapter({ sections, index, select, close }) {
             </button>
           ))}
         </nav>
+        {soundButton}
       </header>
       <div className="chapter-inner" key={section.id}>
         <div className="chapter-title">
