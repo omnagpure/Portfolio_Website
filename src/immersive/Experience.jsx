@@ -94,7 +94,7 @@ function Room({ inside, select, day, paused }) {
   )
 }
 
-export default function Experience({ origin, onExit }) {
+export default function Experience({ origin, onExit, returnLabel = 'Professional' }) {
   const dialog = useRef(null)
   const exit = useRef(null)
   const [inside, setInside] = useState(false)
@@ -193,8 +193,8 @@ export default function Experience({ origin, onExit }) {
           >
             {paused ? <Play size={16} /> : <Pause size={16} />}
           </button>
-          <button ref={exit} className="studio-exit" onClick={leave} aria-label="Switch to professional view">
-            <LayoutTemplate size={15} /> Professional
+          <button ref={exit} className="studio-exit" onClick={leave} aria-label={`Switch to ${returnLabel} view`}>
+            <LayoutTemplate size={15} /> {returnLabel}
           </button>
         </div>
       </header>

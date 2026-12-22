@@ -14,7 +14,7 @@ export default function ModeSwitch({ closeMenu }) {
     closeMenu()
     setStatus('loading')
     try {
-      const { default: Experience } = await import('../immersive/Experience')
+      const { default: Experience } = await import('../immersive/Atlas')
       setScene({ Experience, origin })
       setStatus('idle')
     } catch {
