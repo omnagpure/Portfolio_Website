@@ -1,19 +1,19 @@
 import trackUrl from '../assets/audio/back-in-black.mp3'
 
-const volume = 0.08
-
 export function startSoundtrack() {
   if (typeof Audio === 'undefined') return null
   const audio = new Audio(trackUrl)
   audio.loop = true
+  let volume = 10
   let context
+  let gain
   try {
-    audio.volume = volume
+    audio.volume = volume / 100
     // Some mobile browsers only honor volume changes through Web Audio.
     if (audio.volume === 1) {
       context = new AudioContext()
-      const gain = context.createGain()
-      gain.gain.value = volume
+      gain = context.createGain()
+      gain.gain.value = volume / 100
       context.createMediaElementSource(audio).connect(gain).connect(context.destination)
     }
   } catch {
@@ -23,6 +23,12 @@ export function startSoundtrack() {
 
   let enabled = true
   let roomPlaying = false
+  const listeners = new Set()
+  function notify() {
+    for (const listener of listeners) listener()
+  }
+  audio.onplay = audio.onpause = notify
+
   function sync() {
     if (!enabled || roomPlaying || document.hidden) {
       audio.pause()
@@ -36,14 +42,21 @@ export function startSoundtrack() {
   sync()
 
   return {
-    isPlaying: () => !audio.paused,
+    getVolume: () => audio.paused ? 0 : volume,
     subscribe(listener) {
-      audio.addEventListener('play', listener)
-      audio.addEventListener('pause', listener)
-      return () => {
-        audio.removeEventListener('play', listener)
-        audio.removeEventListener('pause', listener)
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    setVolume(percent) {
+      // Zero mutes without losing the last audible level.
+      enabled = percent > 0
+      if (enabled) {
+        volume = percent
+        if (gain) gain.gain.value = volume / 100
+        else audio.volume = volume / 100
       }
+      if (enabled === audio.paused) sync()
+      notify()
     },
     toggle() {
       enabled = audio.paused

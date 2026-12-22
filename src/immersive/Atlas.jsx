@@ -134,7 +134,7 @@ export default function Atlas({ origin, onExit, soundtrack }) {
     const el = board.current
     let distance = 0, last = 0, lockedUntil = 0
     function wheel(e) {
-      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+      if (e.ctrlKey || e.target.closest('.atlas-volume') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
       e.preventDefault()
       const now = performance.now()
       if (now - last > 160) distance = 0
@@ -198,7 +198,6 @@ export default function Atlas({ origin, onExit, soundtrack }) {
             <span>{profile.name}<small>AI / ML · Python developer</small></span>
           </button>
           <div className="atlas-controls">
-            {soundButton}
             <button onClick={() => setPause(!paused)} aria-label={paused ? 'Play motion' : 'Pause motion'} title={paused ? 'Play motion' : 'Pause motion'}>
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
@@ -208,6 +207,7 @@ export default function Atlas({ origin, onExit, soundtrack }) {
             </button>
           </div>
         </header>
+        {soundtrack && <SoundButton soundtrack={soundtrack} withSlider />}
         <Illustration index={index} select={setIndex} open={() => setReading(true)} paused={paused} />
         <div className="atlas-copy" aria-live="polite" aria-atomic="true">
           {current ? (

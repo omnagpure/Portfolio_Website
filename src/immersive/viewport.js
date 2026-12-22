@@ -97,7 +97,6 @@ export function startRoom(host, onSelect, onFailure) {
     point(e)
     tx = pointer.x
     ty = pointer.y
-    if (e.pointerType === 'mouse') canvas.style.cursor = pick() ? 'pointer' : 'default'
   }
   function click(e) {
     point(e)

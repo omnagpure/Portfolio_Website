@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0.2" stop-color="#83daff"/>
+      <stop offset="0.45" stop-color="#428bff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#245ed6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="halo" filterUnits="userSpaceOnUse" x="0" y="0" width="26" height="26">
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+    <path id="arms" d="M3 13H8.25M17.75 13H23M13 3V8.25M13 17.75V23"/>
+  </defs>
+  <circle cx="13" cy="13" r="10" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round">
+    <use href="#arms" stroke="#4c9bff" stroke-width="3.5" stroke-opacity=".72" filter="url(#halo)"/>
+    <use href="#arms" stroke="#245ed6" stroke-width="3"/>
+    <use href="#arms" stroke="#b3e4ff" stroke-width="1.2"/>
+  </g>
+  <circle cx="13" cy="13" r="2.4" fill="#83daff" stroke="#245ed6" stroke-width="1.2"/>
+</svg>
