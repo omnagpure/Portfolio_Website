@@ -34,7 +34,7 @@ export default function ModeSwitch({ closeMenu }) {
         onClick={enter}
         ref={trigger}
         aria-busy={status === 'loading'}
-        className="group inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-blue-200 bg-blue-50 px-2 text-xs font-semibold text-accent transition-colors hover:bg-blue-100 sm:px-3 dark:border-amber-600/40 dark:bg-amber-500/10 dark:text-amber-200 dark:hover:bg-amber-500/20"
+        className="immersive-switch group inline-flex h-10 items-center gap-1.5 rounded-[10px] border px-2 text-xs font-semibold text-accent sm:px-3"
         aria-label="Switch to immersive view"
         aria-haspopup="dialog"
       >
@@ -47,6 +47,12 @@ export default function ModeSwitch({ closeMenu }) {
           />
         )}
         Immersive
+        <svg className="immersive-cube" viewBox="0 0 20 22" aria-hidden="true"
+          stroke="#101622" strokeWidth="1.25" strokeLinejoin="round">
+          <path fill="#fff" d="m10 1 9 5-9 5-9-5Z" />
+          <path fill="#cadbf9" d="m1 6 9 5v10l-9-5Z" />
+          <path fill="#2965dc" d="m19 6-9 5v10l9-5Z" />
+        </svg>
       </button>
       {status === 'error' && (
         <p

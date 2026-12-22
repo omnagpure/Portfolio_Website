@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUp, ArrowUpRight, ChevronsDown, Monitor, Pause, Play, X } from 'lucide-react'
 import { profile, education, experience, certifications } from '../data/profile'
@@ -31,10 +31,39 @@ const number = (n) => String(n).padStart(2, '0')
 const count = sections.length
 const year = new Date().getFullYear()
 
+function Portrait({ onReady }) {
+  const id = useId()
+  const [fallback, setFallback] = useState(false)
+  const label = 'Illustration of Om Nagpure surrounded by engineering tools'
+  if (fallback) return <img className="atlas-portrait" data-fallback="true" src={photoUrl} alt={label} />
+
+  // Both layers use the original PNG. The upper cut follows the jaw shadow
+  // so the head can sit closer to the collar without scaling the artwork.
+  return (
+    <svg className="atlas-portrait" viewBox="0 0 1122 1402" role="img" aria-label={label}>
+      <defs>
+        <image id={id} href={portrait} width="1122" height="1402" onLoad={onReady}
+          onError={() => { setFallback(true); onReady() }} />
+        <clipPath id={`${id}-body`}>
+          <path d="M0 0H370V150L406 190V250L436 280L465 294H595L610 275L656 260V180L664 145V0H1122V1402H0Z" />
+        </clipPath>
+        <linearGradient id={`${id}-shadow`} gradientUnits="userSpaceOnUse" x1="0" y1="316" x2="0" y2="336">
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`${id}-head`} maskUnits="userSpaceOnUse" x="370" y="0" width="294" height="337">
+          <path fill={`url(#${id}-shadow)`} d="M370 0H664V145L656 180V260L618 261L609 274L606 304L592 337H489L479 298L436 280L406 250V190L370 150Z" />
+        </mask>
+      </defs>
+      <use href={`#${id}`} clipPath={`url(#${id}-body)`} />
+      <use href={`#${id}`} mask={`url(#${id}-head)`} transform="translate(2 18)" />
+    </svg>
+  )
+}
+
 function Illustration({ index, select, open, paused }) {
   const current = sections[index - 1]
   const [ready, setReady] = useState(false)
-  const [fallback, setFallback] = useState(false)
   return (
     <div className="atlas-scene" data-scanning={!!current}>
       <div className="atlas-camera" style={{
@@ -43,10 +72,7 @@ function Illustration({ index, select, open, paused }) {
       }}>
         <div className="atlas-depth">
           <div className="atlas-print" />
-          <img className="atlas-portrait" alt="Illustration of Om Nagpure surrounded by engineering tools"
-            src={fallback ? photoUrl : portrait} data-fallback={fallback} fetchPriority="high"
-            onLoad={() => setReady(true)}
-            onError={() => { setFallback(true); setReady(true) }} />
+          <Portrait onReady={() => setReady(true)} />
           {sections.map(({ id, title, x, y, angle }, i) => (
             <button key={id} className="atlas-tool" aria-label={current?.id === id ? 'Open ' + title : 'Scan ' + title}
               data-active={current?.id === id} disabled={!!current && current.id !== id}
