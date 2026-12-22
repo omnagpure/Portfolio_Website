@@ -14,12 +14,12 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Projects />
+      <Experience />
       <About />
       <Skills />
-      <Projects />
       <Education />
       <Certifications />
-      <Experience />
       <Learning />
       <Contact />
     </>

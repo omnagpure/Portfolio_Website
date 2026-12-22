@@ -12,7 +12,7 @@ export const profile = {
   location: 'Pune, Maharashtra, India',
   intro:
     "AI & ML student in Pune. I'm happiest when a project goes from an idea to something I can click on. I mostly work in Python and SQL, and practise DSA in C++.",
-  availability: 'Open to internships and entry-level roles',
+  availability: 'Open to work',
 
   // Links
   github: 'https://github.com/omnagpure',
@@ -106,7 +106,8 @@ export const currentlyLearning = [
 export const experience = [
   {
     kind: 'personal',
-    title: 'Vesper, an AI business intelligence tool',
+    title: 'Vesper',
+    description: 'An AI business intelligence tool',
     org: 'Personal project',
     points: [
       'Designed and built a modular Streamlit + pandas analytics application, from ingestion and cleaning through forecasting, anomaly detection and reporting.',
@@ -146,7 +147,8 @@ export const experience = [
   },
   {
     kind: 'personal',
-    title: 'Zombified, a story community site',
+    title: 'Zombified',
+    description: 'A story community site',
     org: 'Personal project',
     points: [
       'Built and launched a community platform for writing and sharing stories with Next.js, Tailwind CSS and Supabase, deployed on Cloudflare Workers.',
@@ -154,7 +156,8 @@ export const experience = [
   },
   {
     kind: 'freelance',
-    title: 'Client website',
+    title: 'ServiceGuru Solutions',
+    description: 'Client website',
     org: 'ServiceGuru Solutions',
     link: 'https://www.servicegurusolutions.com',
     points: [

@@ -7,27 +7,19 @@ import ModeSwitch from "./ModeSwitch";
 import { resumeUrl, resumeFileName } from "../lib/assets";
 
 const navLinks = [
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
-  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const { pathname } = useLocation();
   const onHome = pathname === "/";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!onHome) return;
@@ -84,19 +76,7 @@ export default function Navbar() {
           />
         )}
       </AnimatePresence>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled || open
-            ? "bg-bg/75 shadow-[0_8px_30px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl"
-            : ""
-        }`}
-      >
-        <span
-          aria-hidden="true"
-          className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent transition-opacity duration-300 ${
-            scrolled || open ? "opacity-100" : "opacity-0"
-          }`}
-        />
+      <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-xl">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-white"
@@ -104,36 +84,27 @@ export default function Navbar() {
           Skip to content
         </a>
         <nav
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
+          className="page-width flex h-16 items-center justify-between gap-2 min-[701px]:h-[74px]"
           aria-label="Primary"
         >
           <Link
             to="/"
-            className="group font-display text-xl font-bold tracking-tight"
+            className="flex min-w-0 items-center gap-2 whitespace-nowrap text-xs font-bold tracking-tight sm:gap-3.5 sm:text-[15px]"
             aria-label="Om Nagpure, home"
             onClick={() => setOpen(false)}
           >
-            Om <span className="text-gradient max-[380px]:hidden">Nagpure</span>
+            <span aria-hidden="true" className="grid h-9 w-13 place-items-center rounded-[10px] border border-line bg-surface font-mono text-xs sm:h-11 sm:w-22 sm:text-[17px]">
+              &lt;ON /&gt;
+            </span>
+            <span className="max-[380px]:hidden">Om Nagpure</span>
           </Link>
 
-          <ul className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 shadow-sm backdrop-blur lg:flex">
+          <ul className="hidden items-center gap-4 text-sm font-medium lg:flex min-[1100px]:text-[15px] xl:gap-[23px]">
             {navLinks.map((l) => (
-              <li key={l.id} className="relative">
-                {current === l.id && (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="fill-gradient absolute inset-0 rounded-full shadow-sm"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    aria-hidden="true"
-                  />
-                )}
+              <li key={l.id}>
                 <NavA
                   {...l}
-                  className={`relative block rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-4 ${
-                    current === l.id
-                      ? "text-[var(--fill-text)]"
-                      : "text-muted hover:text-fg"
-                  }`}
+                  className="block py-2 text-muted transition-colors hover:text-fg aria-current:text-fg"
                 />
               </li>
             ))}
@@ -144,7 +115,7 @@ export default function Navbar() {
               <a
                 href={resumeUrl}
                 download={resumeFileName}
-                className="btn btn-primary !hidden !rounded-full !py-2 text-sm md:!inline-flex"
+                className="btn btn-primary !hidden !py-2.5 md:!inline-flex"
               >
                 <Download size={16} /> Resume
               </a>
@@ -173,9 +144,9 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22 }}
-              className="overflow-hidden border-t border-line bg-bg lg:hidden"
+              className="absolute inset-x-0 top-full overflow-hidden border-y border-line bg-bg lg:hidden"
             >
-              <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4 sm:px-8">
+              <ul className="page-width flex max-h-[calc(100dvh-74px)] flex-col gap-1 overflow-y-auto py-4">
                 {navLinks.map((l) => (
                   <li key={l.id}>
                     <NavA

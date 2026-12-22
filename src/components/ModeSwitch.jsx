@@ -34,7 +34,7 @@ export default function ModeSwitch({ closeMenu }) {
         onClick={enter}
         ref={trigger}
         aria-busy={status === 'loading'}
-        className="group inline-flex h-10 items-center gap-1.5 rounded-full border border-amber-600/40 bg-amber-500/10 px-2 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-500/20 sm:px-3 dark:text-amber-200"
+        className="group inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-blue-200 bg-blue-50 px-2 text-xs font-semibold text-accent transition-colors hover:bg-blue-100 sm:px-3 dark:border-amber-600/40 dark:bg-amber-500/10 dark:text-amber-200 dark:hover:bg-amber-500/20"
         aria-label="Switch to immersive view"
         aria-haspopup="dialog"
       >

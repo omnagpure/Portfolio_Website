@@ -29,9 +29,9 @@ const pillars = [
 export default function About() {
   return (
     <Section id="about" eyebrow="About" title="A bit about me">
-      <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
-        <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
-          <p>
+      <div className="grid items-start gap-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <Reveal className="space-y-5 text-[15px] leading-[1.9] text-muted">
+          <p className="text-[17px] text-fg">
             I like finishing things: my projects end up as apps people can open, not notebooks. The latest are a multi-agent research assistant that cites every claim and Vesper,
             a BI tool that turns spreadsheets into reports.
           </p>
@@ -50,7 +50,7 @@ export default function About() {
                 <span className={`grid h-10 w-10 place-items-center rounded-xl ${t.tile}`}>
                   <Icon size={19} aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 font-display text-base font-bold">{title}</h3>
+                <h3 className="mt-4 text-lg font-bold tracking-tight">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
               </Reveal>
             )

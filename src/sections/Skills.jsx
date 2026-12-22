@@ -12,23 +12,22 @@ export default function Skills() {
       id="skills"
       eyebrow="Technical skills"
       title="Tools I build with"
-      className="section-tint"
     >
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-[18px] md:grid-cols-2">
         {skillGroups.map((g, i) => {
           const Icon = icons[g.icon]
           const t = toneAt(i)
           return (
-            <Reveal key={g.id} delay={i * 0.05} className={`card card-hover relative overflow-hidden p-6 ${t.hover}`}>
+            <Reveal key={g.id} delay={i * 0.05} className={`card card-hover relative overflow-hidden p-6 sm:p-[29px] ${t.hover}`}>
               <div className="flex items-center gap-3">
-                <span className={`grid h-11 w-11 place-items-center rounded-xl ${t.tile}`}>
+                <span className={`grid size-9 place-items-center rounded-xl ${t.tile}`}>
                   <Icon size={20} aria-hidden="true" />
                 </span>
-                <h3 className="font-display text-lg font-bold">{g.title}</h3>
+                <h3 className="text-[19px] font-bold tracking-tight">{g.title}</h3>
               </div>
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-[23px] flex flex-wrap gap-[9px]">
                 {g.items.map((s) => (
-                  <li key={s} className={`rounded-full border px-3 py-1 text-[0.8rem] font-medium ${t.chip}`}>
+                  <li key={s} className={`rounded-[7px] border px-[11px] py-[7px] text-xs ${t.chip}`}>
                     {s}
                   </li>
                 ))}

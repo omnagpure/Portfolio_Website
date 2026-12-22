@@ -5,7 +5,7 @@ import { GithubIcon } from './BrandIcons'
 import ProjectCover from './ProjectCover'
 import LiveDot from './LiveDot'
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, wide }) {
   return (
     <motion.article
       layout
@@ -13,10 +13,10 @@ export default function ProjectCard({ project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.35 }}
-      className="card card-hover group flex flex-col overflow-hidden"
+      className={`card card-hover group grid overflow-hidden ${wide ? 'md:col-span-2 md:grid-cols-[1.1fr_1fr]' : 'grid-rows-[auto_1fr]'}`}
     >
-      <div className="relative">
-        <Link to={`/projects/${project.slug}`} className="block aspect-[2/1] overflow-hidden border-b border-line" tabIndex={-1} aria-hidden="true">
+      <div className="relative min-w-0">
+        <Link to={`/projects/${project.slug}`} className={`block overflow-hidden border-line ${wide ? 'aspect-video border-b md:absolute md:inset-0 md:aspect-auto md:border-r md:border-b-0' : 'aspect-[2/1] border-b'}`} tabIndex={-1} aria-hidden="true">
           <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]">
             <ProjectCover project={project} />
           </div>
@@ -33,9 +33,9 @@ export default function ProjectCard({ project }) {
           </a>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex min-w-0 flex-col justify-center p-6 ${wide ? 'md:min-h-[340px] lg:p-10' : 'sm:p-7'}`}>
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
-          <span className="rounded-full bg-accent/10 px-2.5 py-1 text-accent">{project.category}</span>
+          <span className="text-[10px] font-[750] tracking-[0.15em] text-accent uppercase">{project.category}</span>
           {project.demo ? (
             <span className="live-pill">
               <LiveDot /> {project.status}
@@ -44,35 +44,35 @@ export default function ProjectCard({ project }) {
             <span className="text-muted">{project.status}</span>
           )}
         </div>
-        <h3 className="mt-2.5 font-display text-lg font-bold leading-snug">
+        <h3 className="my-3 text-[clamp(22px,2.3vw,27px)] leading-tight font-bold tracking-[-0.035em]">
           <Link to={`/projects/${project.slug}`} className="hover:text-accent">
             {project.title}
           </Link>
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{project.summary}</p>
-        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies">
+        <p className="text-sm leading-[1.8] text-muted">{project.summary}</p>
+        <ul className="my-[22px] flex flex-wrap gap-2" aria-label="Technologies">
           {project.stack.slice(0, 4).map((t) => (
-            <li key={t} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
+            <li key={t} className="chip">
               {t}
             </li>
           ))}
           {project.stack.length > 4 && (
-            <li className="rounded-md px-1.5 py-0.5 font-mono text-[11px] text-muted" title={project.stack.slice(4).join(', ')}>
+            <li className="self-center text-xs text-muted" title={project.stack.slice(4).join(', ')}>
               +{project.stack.length - 4} more
             </li>
           )}
         </ul>
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px] font-bold ${wide ? '' : 'mt-auto'}`}>
           {project.demo && (
             <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-live !px-3 !py-1.5 text-[13px]">
               <LiveDot /> Visit Live Site <ExternalLink size={14} />
             </a>
           )}
-          <Link to={`/projects/${project.slug}`} className="btn btn-primary !px-3 !py-1.5 text-[13px]">
+          <Link to={`/projects/${project.slug}`} className="inline-flex items-center gap-1 hover:underline">
             View Details <ArrowUpRight size={14} />
           </Link>
           {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !px-3 !py-1.5 text-[13px]">
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
               <GithubIcon size={14} /> Code
             </a>
           )}

@@ -13,7 +13,7 @@ import LiveDot from '../components/LiveDot'
 function Block({ n, title, children }) {
   return (
     <Reveal as="section" className="scroll-mt-24" aria-labelledby={`cs-${n}`}>
-      <h2 id={`cs-${n}`} className="flex items-baseline gap-3 font-display text-2xl font-bold tracking-tight">
+      <h2 id={`cs-${n}`} className="flex items-baseline gap-3 text-3xl font-bold tracking-[-0.045em]">
         <span className="font-mono text-sm text-accent">{String(n).padStart(2, '0')}</span>
         {title}
       </h2>
@@ -56,7 +56,7 @@ export default function ProjectDetail() {
   let n = 0
 
   return (
-    <article className="pt-28 pb-20">
+    <article className="pt-12">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <Link to="/#projects" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-fg">
           <ArrowLeft size={15} /> All projects
@@ -64,7 +64,7 @@ export default function ProjectDetail() {
 
         <header className="mt-6">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
-            <span className="rounded-full bg-accent/10 px-2.5 py-1 text-accent">{p.category}</span>
+            <span className="section-label">{p.category}</span>
             {p.demo ? (
               <span className="live-pill">
                 <LiveDot /> {p.status}
@@ -73,7 +73,7 @@ export default function ProjectDetail() {
               <span className="chip">{p.status}</span>
             )}
           </div>
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{p.title}</h1>
+          <h1 className="mt-4 text-[clamp(34px,4.5vw,58px)] font-bold leading-[1.1] tracking-[-0.05em]">{p.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{p.summary}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {demoLink}

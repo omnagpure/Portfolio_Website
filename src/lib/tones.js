@@ -64,4 +64,14 @@ export const tones = {
 }
 
 export const toneOrder = ['blue', 'violet', 'emerald', 'amber', 'pink', 'cyan']
-export const toneAt = (i) => tones[toneOrder[i % toneOrder.length]]
+// Day mode uses the same blue and slate accents throughout the portfolio.
+export function toneAt(i) {
+  const tone = tones[toneOrder[i % toneOrder.length]]
+  return {
+    ...tone,
+    tile: `tone-tile ${tone.tile}`,
+    chip: `tone-chip ${tone.chip}`,
+    text: `tone-text ${tone.text}`,
+    dot: `tone-dot ${tone.dot}`,
+  }
+}

@@ -58,10 +58,9 @@ export default function Contact() {
       eyebrow="Contact"
       title="Let's talk"
       intro="Hiring for an internship or entry-level role, or want to discuss a project? Send me a message."
-      className="section-tint"
     >
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
-        <Reveal className="space-y-3">
+      <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <Reveal className="min-w-0 space-y-4">
           {details.map(({ Icon, label, value, href }, i) => {
             const inner = (
               <>
@@ -79,7 +78,7 @@ export default function Contact() {
                 <EmailLink
                   key={label}
                   wrapClassName="block"
-                  className="card card-hover flex w-full items-center gap-4 p-4 text-left"
+                  className="flex rounded-lg hover:bg-surface-2 w-full items-center gap-4 py-2 text-left"
                 >
                   {inner}
                 </EmailLink>
@@ -90,12 +89,12 @@ export default function Contact() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card card-hover flex items-center gap-4 p-4"
+                className="flex rounded-lg hover:bg-surface-2 items-center gap-4 py-2"
               >
                 {inner}
               </a>
             ) : (
-              <div key={label} className="card flex items-center gap-4 p-4">
+              <div key={label} className="flex items-center gap-4 py-2">
                 {inner}
               </div>
             )
@@ -107,7 +106,7 @@ export default function Contact() {
           )}
         </Reveal>
 
-        <Reveal delay={0.08} className="card p-6 sm:p-8">
+        <Reveal delay={0.08} className="min-w-0">
           {!ACCESS_KEY && (
             <p role="status" className="mb-5 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-700 dark:text-amber-300">
               <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
