@@ -2,15 +2,15 @@
 
 **[Visit the live portfolio ↗](https://omnagpure.omnagpure111.workers.dev/)** · [All projects](https://omnagpure.omnagpure111.workers.dev/#projects) · [Résumé (PDF)](src/assets/resume/Om_Nagpure_Resume.pdf) · [Contact](https://omnagpure.omnagpure111.workers.dev/#contact)
 
-I'm Om Nagpure, an AI/ML engineering student in Pune, India. I build machine learning tools and data pipelines with Python and SQL, and web applications with React.
+I'm Om Nagpure, an engineering student in Pune, India. I focus on AI and machine learning, from forecasting business trends to building research agents in Python. I'm also learning web development with React so people can try my projects in a browser.
 
 [![Om Nagpure’s portfolio homepage in dark mode with links to projects, résumé, and contact information](docs/screenshots/home.jpg)](https://omnagpure.omnagpure111.workers.dev/)
 
 ## Selected work
 
+- **[Vesper](https://omnagpure.omnagpure111.workers.dev/projects/vesper)** — I'm building a tool that turns business spreadsheets into reports. It uses ARIMA to forecast trends and Isolation Forest to flag unusual values. I tested it on 180,000 rows of supply chain data.
+- **[Multi-Agent Research Assistant](https://omnagpure.omnagpure111.workers.dev/projects/multi-agent-research-assistant)** — I used LangGraph to coordinate four AI agents that plan research, search the web, write a cited report, and check each claim against its source. The reviewer can send unsupported claims back for revision. [Try it live](https://multi-agent-research-assistant.omnagpure111.workers.dev/).
 - **[Prompt-Injection Detector](https://omnagpure.omnagpure111.workers.dev/projects/prompt-injection-detector)** — I fine-tuned multilingual DistilBERT to flag prompt injections. On 116 test prompts, the model achieved an F1 score of 0.957, up from 0.868 for the TF-IDF baseline.
-- **[ERP/CRM Data Warehouse](https://omnagpure.omnagpure111.workers.dev/projects/erp-crm-data-warehouse)** — I combined customer, product, and sales records from two systems in SQL Server and built a star schema for reporting.
-- **[ServiceGuru Solutions](https://omnagpure.omnagpure111.workers.dev/projects/serviceguru-solutions)** — I built a client website with seven service pages and a booking form that delivers requests directly to the business by email.
 
 ## Explore the portfolio
 
