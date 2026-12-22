@@ -74,14 +74,14 @@ export default function Atlas({ origin, onExit }) {
   const dialog = useRef(null)
   const board = useRef(null)
   const [index, setIndex] = useState(0)
-  const [page, setPage] = useState(null)
+  const [reading, setReading] = useState(false)
   const [room, setRoom] = useState(false)
   const [pause, setPause] = useState(null)
   const reduced = useReducedMotion()
   const paused = pause ?? reduced
   const touch = useRef(null)
   const current = sections[index - 1]
-  const blocked = !!page || room
+  const blocked = reading || room
 
   useLayoutEffect(() => {
     const panel = dialog.current
@@ -153,7 +153,7 @@ export default function Atlas({ origin, onExit }) {
 
   return (
     <dialog className="atlas" ref={dialog} aria-label="Om Nagpure immersive portfolio"
-      data-paused={!!paused || blocked} onKeyDown={keyboard}
+      data-paused={!!paused} onKeyDown={keyboard}
       onCancel={(e) => {
         e.preventDefault()
         if (blocked) return
@@ -179,10 +179,10 @@ export default function Atlas({ origin, onExit }) {
             </button>
           </div>
         </header>
-        <Illustration index={index} select={setIndex} open={() => setPage(current.id)} paused={paused} />
+        <Illustration index={index} select={setIndex} open={() => setReading(true)} paused={paused} />
         <div className="atlas-copy" aria-live="polite" aria-atomic="true">
           {current ? (
-            <button className="atlas-panel" key={current.id} onClick={() => setPage(current.id)}>
+            <button className="atlas-panel" key={current.id} onClick={() => setReading(true)}>
               <span className="atlas-meta">Section / {number(index)} <ArrowUpRight size={16} /></span>
               <strong>{current.title}</strong>
               <span className="atlas-progress" style={{ '--progress': index / count }} />
@@ -200,7 +200,7 @@ export default function Atlas({ origin, onExit }) {
         <nav className="atlas-rail" aria-label="Portfolio sections">
           <div><strong>{number(index)}</strong> / {number(count)}</div>
           {sections.map(({ id, title }, i) => (
-            <button key={id} onClick={() => setIndex(i + 1)} aria-label={title} aria-current={i + 1 === index ? 'step' : undefined}>
+            <button key={id} onClick={() => { setIndex(i + 1); setReading(true) }} aria-label={title} aria-current={i + 1 === index ? 'step' : undefined}>
               <span>{title}</span><b>{number(i + 1)}</b>
             </button>
           ))}
@@ -217,7 +217,7 @@ export default function Atlas({ origin, onExit }) {
           </div>
         </footer>
       </div>
-      {page && <Chapter section={sections.find((s) => s.id === page)} close={() => setPage(null)} />}
+      {reading && <Chapter sections={sections} index={index} select={setIndex} close={() => setReading(false)} />}
       {room && <Room origin="50% 50%" onExit={() => setRoom(false)} returnLabel="Illustration" />}
     </dialog>
   )

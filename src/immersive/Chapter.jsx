@@ -1,107 +1,63 @@
 import { useLayoutEffect, useRef } from 'react'
-import { ArrowLeft, ArrowUpRight, Download } from 'lucide-react'
-import { profile, education, certifications, experience } from '../data/profile'
-import { skillGroups } from '../data/skills'
-import { getCertImage, photoUrl, resumeFileName, resumeUrl } from '../lib/assets'
-import Gallery from './Gallery'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { profile } from '../data/profile'
+import WorkIndex from './WorkIndex'
+import { About, ExperienceLog, Skills, EducationLog, Resume } from './ProfileViews'
+import ContactDesk from './ContactDesk'
+import './chapters.css'
 
-function Link({ href, children }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={16} /></a>
+const views = {
+  about: About,
+  projects: WorkIndex,
+  experience: ExperienceLog,
+  skills: Skills,
+  education: EducationLog,
+  resume: Resume,
+  contact: ContactDesk,
 }
 
-function Content({ id }) {
-  switch (id) {
-    case 'about':
-      return (
-        <div className="chapter-about">
-          <img src={photoUrl} alt={profile.name} />
-          <div>
-            <h2>{profile.name}</h2>
-            <p>{profile.intro}</p>
-            <p>Away from the keyboard I go trekking, and back at it I’m usually up too late gaming.</p>
-            <Link href={profile.github}>GitHub</Link>
-          </div>
-        </div>
-      )
-    case 'projects':
-      return <Gallery />
-    case 'experience':
-      return experience.map((item) => (
-        <article key={item.title}>
-          <small>{item.org}</small>
-          <div>
-            <h2>{item.link ? <Link href={item.link}>{item.title}</Link> : item.title}</h2>
-            {item.points.map((point) => <p key={point}>{point}</p>)}
-          </div>
-        </article>
-      ))
-    case 'skills':
-      return skillGroups.map((group, i) => (
-        <article key={group.id}>
-          <small>0{i + 1} / {group.title}</small>
-          <div className="chapter-tags">{group.items.map((text) => <span key={text}>{text}</span>)}</div>
-        </article>
-      ))
-    case 'education':
-      return education.map((item) => (
-        <article key={item.degree}>
-          <small>{item.period}</small>
-          <div>
-            <h2>{item.degree}</h2>
-            <p>{item.field}</p>
-            <p>{item.institution} · {item.location}</p>
-            {item.score && <p>{item.score}</p>}
-          </div>
-        </article>
-      ))
-    case 'resume':
-      return (
-        <>
-          <div className="chapter-download">
-            <a href={resumeUrl} download={resumeFileName}>Download résumé <Download size={17} /></a>
-            <Link href={resumeUrl}>View PDF</Link>
-          </div>
-          <h2>Certifications</h2>
-          {certifications.map((c) => (
-            <article key={c.id}>
-              <small>{c.date}</small>
-              <div>
-                <Link href={c.verifyUrl || getCertImage(c.id)}>{c.title}</Link>
-                <p>{c.issuer}</p>
-              </div>
-            </article>
-          ))}
-        </>
-      )
-    case 'contact':
-      return (
-        <>
-          <h2>{profile.availability} · {profile.location}</h2>
-          <article><small>Email</small><a href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={16} /></a></article>
-          <article><small>LinkedIn</small><Link href={profile.linkedin}>{profile.name}</Link></article>
-          <article><small>GitHub</small><Link href={profile.github}>@{profile.githubUser}</Link></article>
-        </>
-      )
-  }
-}
-
-export default function Chapter({ section, close }) {
+export default function Chapter({ sections, index, select, close }) {
   const ref = useRef(null)
+  const heading = useRef(null)
+  const section = sections[index - 1]
+  const next = sections[index]
+  const View = views[section.id]
+
   useLayoutEffect(() => {
     const panel = ref.current
     panel.showModal()
     return () => panel.close()
   }, [])
+
+  useLayoutEffect(() => {
+    ref.current.scrollTop = 0
+    heading.current.focus({ preventScroll: true })
+    ref.current.querySelector('[aria-current="page"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
+  }, [index])
+
   return (
     <dialog className="atlas-chapter" ref={ref} aria-label={section.title}
       onCancel={(e) => { e.preventDefault(); e.stopPropagation(); close() }}>
-      <div className="chapter-inner">
-        <header>
-          <button onClick={close}><ArrowLeft size={17} /> Back to scan</button>
-          <span>{profile.name} / {section.title}</span>
-        </header>
-        <h1>{section.title}</h1>
-        <Content id={section.id} />
+      <header className="chapter-head">
+        <button onClick={close} aria-label="Back to scan"><ArrowLeft size={16} /> Back <kbd>Esc</kbd></button>
+        <nav aria-label="Immersive sections">
+          {sections.map(({ id, title }, i) => (
+            <button key={id} aria-label={title} aria-current={i + 1 === index ? 'page' : undefined} onClick={() => select(i + 1)}>
+              <b>{String(i + 1).padStart(2, '0')}</b><span>{title}</span>
+            </button>
+          ))}
+        </nav>
+      </header>
+      <div className="chapter-inner" key={section.id}>
+        <div className="chapter-title">
+          <small>{profile.name} &nbsp; / &nbsp; {String(index).padStart(2, '0')} of {String(sections.length).padStart(2, '0')}</small>
+          <h1 tabIndex={-1} ref={heading}>{section.title}</h1>
+        </div>
+        <View go={(id) => select(sections.findIndex((s) => s.id === id) + 1)} />
+        <footer className="chapter-foot">
+          <button onClick={close}><ArrowLeft size={15} /> Back to scan</button>
+          <button onClick={() => select(next ? index + 1 : 1)}>{next?.title ?? sections[0].title} <ArrowRight size={15} /></button>
+        </footer>
       </div>
     </dialog>
   )
