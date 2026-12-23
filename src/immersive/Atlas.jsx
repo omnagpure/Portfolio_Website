@@ -126,6 +126,8 @@ function Illustration({ index, select, open, paused, highlightProps }) {
 export default function Atlas({ origin, onExit, soundtrack, view, show }) {
   const dialog = useRef(null)
   const board = useRef(null)
+  const homeButton = useRef(null)
+  const previewButton = useRef(null)
   const { index, page } = view
   const reading = page === 'chapter'
   const room = page === 'room'
@@ -162,6 +164,13 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
       document.documentElement.style.overflow = previous
     }
   }, [origin, reduced])
+
+  // Keep Enter on the selected preview without overriding other buttons after Tab.
+  useLayoutEffect(() => {
+    if (blocked) return
+    const button = index ? previewButton.current : homeButton.current
+    button?.focus({ preventScroll: true })
+  }, [index, blocked])
 
   function home() {
     show('home')
@@ -248,7 +257,7 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
         onTouchEnd={swipe} onTouchCancel={() => { touch.current = null }}>
         <div className="atlas-corners" aria-hidden="true"><i /><i /><i /><i /></div>
         <header className="atlas-top">
-          <button className="atlas-name" onClick={home} aria-label="Om Nagpure, back to start">
+          <button ref={homeButton} className="atlas-name" onClick={home} aria-label="Om Nagpure, back to start">
             <b>ON</b>
             <span>{profile.name}<small>AI / ML · Python developer</small></span>
           </button>
@@ -267,7 +276,7 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
           paused={paused || blocked} highlightProps={highlightProps} />
         <div className="atlas-copy" aria-live="polite" aria-atomic="true">
           {current ? (
-            <button className="atlas-panel" key={current.id} onClick={() => openChapter(index)}>
+            <button ref={previewButton} className="atlas-panel" key={current.id} onClick={() => openChapter(index)}>
               <span className="atlas-meta">Section / {number(index)} <ArrowUpRight size={16} /></span>
               <strong>{current.title}</strong>
               <span className="atlas-progress" style={{ '--progress': index / count }} />
