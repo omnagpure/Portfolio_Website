@@ -39,7 +39,7 @@ export default function Chapter({ sections, index, select, close, soundButton })
     <dialog className="atlas-chapter" ref={ref} aria-label={section.title}
       onCancel={(e) => { e.preventDefault(); e.stopPropagation(); close() }}>
       <header className="chapter-head">
-        <button onClick={close} aria-label="Back to scan"><ArrowLeft size={16} /> Back <kbd>Esc</kbd></button>
+        <button onClick={close} aria-label="Back to immersive home"><ArrowLeft size={16} /> Back <kbd>Esc</kbd></button>
         <nav aria-label="Immersive sections">
           {sections.map(({ id, title }, i) => (
             <button key={id} aria-label={title} aria-current={i + 1 === index ? 'page' : undefined} onClick={() => select(i + 1)}>
@@ -56,7 +56,7 @@ export default function Chapter({ sections, index, select, close, soundButton })
         </div>
         <View go={(id) => select(sections.findIndex((s) => s.id === id) + 1)} />
         <footer className="chapter-foot">
-          <button onClick={close}><ArrowLeft size={15} /> Back to scan</button>
+          <button onClick={close}><ArrowLeft size={15} /> Back to immersive home</button>
           <button onClick={() => select(next ? index + 1 : 1)}>{next?.title ?? sections[0].title} <ArrowRight size={15} /></button>
         </footer>
       </div>

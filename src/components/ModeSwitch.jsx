@@ -1,39 +1,73 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { LoaderCircle, Aperture } from 'lucide-react'
 import { startSoundtrack } from '../immersive/soundtrack'
 
 export default function ModeSwitch({ closeMenu }) {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const view = location.state?.immersive
+  const active = !!view
+  const atHome = view?.page === 'home'
   const [scene, setScene] = useState(null)
-  const [status, setStatus] = useState('idle')
+  const [failed, setFailed] = useState(false)
+  const loading = active && !scene
   const trigger = useRef(null)
+  const origin = useRef('50% 50%')
   const soundtrack = useRef(null)
-  useEffect(() => () => soundtrack.current?.stop(), [])
 
-  async function enter(event) {
-    if (status === 'loading') return
-    const rect = event.currentTarget.getBoundingClientRect()
-    const origin = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`
-    closeMenu()
-    setStatus('loading')
-    // Start within the click so mobile browsers retain the user gesture.
-    soundtrack.current = startSoundtrack()
-    try {
-      const { default: Experience } = await import('../immersive/Atlas')
-      setScene({ Experience, origin, soundtrack: soundtrack.current })
-      setStatus('idle')
-    } catch {
-      soundtrack.current?.stop()
-      setStatus('error')
+  // Keep just two entries above the professional page: home and the current view.
+  function show(page, index = 0) {
+    if (active && page === 'home') {
+      if (!atHome) navigate(-1)
+      return
     }
+    navigate(location, {
+      replace: active && !atHome,
+      state: { ...location.state, immersive: { page, index } },
+    })
   }
 
   function leave() {
-    soundtrack.current?.stop()
-    soundtrack.current = null
-    setScene(null)
-    requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }))
+    navigate(atHome ? -1 : -2)
   }
+
+  function enter(event) {
+    if (active) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    origin.current = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`
+    closeMenu()
+    setFailed(false)
+    // Start within the click so mobile browsers retain the user gesture.
+    soundtrack.current = startSoundtrack()
+    show('home')
+  }
+
+  const handleLoadError = useEffectEvent(() => {
+    setFailed(true)
+    leave()
+  })
+
+  useEffect(() => {
+    if (!active) return
+    const button = trigger.current
+    let cancelled = false
+    // Forward and reload can also enter immersive mode without a button click.
+    soundtrack.current ??= startSoundtrack()
+    import('../immersive/Atlas').then(({ default: Experience }) => {
+      if (!cancelled) setScene({ Experience, origin: origin.current, soundtrack: soundtrack.current })
+    }, () => {
+      if (!cancelled) handleLoadError()
+    })
+    return () => {
+      cancelled = true
+      soundtrack.current?.stop()
+      soundtrack.current = null
+      setScene(null)
+      button?.focus({ preventScroll: true })
+    }
+  }, [active])
 
   return (
     <>
@@ -41,12 +75,12 @@ export default function ModeSwitch({ closeMenu }) {
         type="button"
         onClick={enter}
         ref={trigger}
-        aria-busy={status === 'loading'}
+        aria-busy={loading}
         className="immersive-switch group inline-flex h-10 items-center gap-1.5 rounded-[10px] border px-2 text-xs font-semibold text-accent sm:px-3"
         aria-label="Switch to immersive view"
         aria-haspopup="dialog"
       >
-        {status === 'loading' ? (
+        {loading ? (
           <LoaderCircle size={16} className="animate-spin" />
         ) : (
           <Aperture
@@ -62,7 +96,7 @@ export default function ModeSwitch({ closeMenu }) {
           <path fill="#2965dc" d="m19 6-9 5v10l9-5Z" />
         </svg>
       </button>
-      {status === 'error' && (
+      {failed && !active && (
         <p
           role="alert"
           className="absolute right-4 top-full rounded-lg border border-line bg-surface p-3 text-sm"
@@ -70,8 +104,8 @@ export default function ModeSwitch({ closeMenu }) {
           Couldn’t load immersive view. Try again or refresh the page.
         </p>
       )}
-      {scene && createPortal(
-        <scene.Experience origin={scene.origin} soundtrack={scene.soundtrack} onExit={leave} />,
+      {active && scene && createPortal(
+        <scene.Experience origin={scene.origin} soundtrack={scene.soundtrack} view={view} show={show} onExit={leave} />,
         document.body,
       )}
     </>

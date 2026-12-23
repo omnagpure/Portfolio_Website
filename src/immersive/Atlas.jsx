@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUp, ArrowUpRight, ChevronsDown, Monitor, Pause, Play, X } from 'lucide-react'
 import { profile, education, experience, certifications } from '../data/profile'
@@ -97,12 +97,12 @@ function Illustration({ index, select, open, paused }) {
   )
 }
 
-export default function Atlas({ origin, onExit, soundtrack }) {
+export default function Atlas({ origin, onExit, soundtrack, view, show }) {
   const dialog = useRef(null)
   const board = useRef(null)
-  const [index, setIndex] = useState(0)
-  const [reading, setReading] = useState(false)
-  const [room, setRoom] = useState(false)
+  const { index, page } = view
+  const reading = page === 'chapter'
+  const room = page === 'room'
   const [pause, setPause] = useState(null)
   const reduced = useReducedMotion()
   const paused = pause ?? reduced
@@ -125,9 +125,26 @@ export default function Atlas({ origin, onExit, soundtrack }) {
     }
   }, [origin, reduced])
 
-  function step(delta) {
-    setIndex((n) => Math.max(0, Math.min(count, n + delta)))
+  function home() {
+    show('home')
   }
+
+  function scan(next) {
+    if (next === 0) home()
+    else show('scan', next)
+  }
+
+  function openChapter(next) {
+    show('chapter', next)
+  }
+
+  function step(delta) {
+    const next = index + delta
+    if (next >= 0 && next <= count) scan(next)
+  }
+
+  // Read the latest section without resetting the wheel gesture's cooldown.
+  const wheelStep = useEffectEvent(step)
 
   useEffect(() => {
     if (blocked) return
@@ -142,7 +159,7 @@ export default function Atlas({ origin, onExit, soundtrack }) {
       if (now < lockedUntil) return
       distance += e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? el.clientHeight : 1)
       if (Math.abs(distance) < 36) return
-      step(Math.sign(distance))
+      wheelStep(Math.sign(distance))
       distance = 0
       lockedUntil = now + 650
     }
@@ -165,8 +182,8 @@ export default function Atlas({ origin, onExit, soundtrack }) {
     switch (e.key) {
       case 'ArrowUp': case 'ArrowLeft': case 'PageUp': step(-1); break
       case 'ArrowDown': case 'ArrowRight': case 'PageDown': step(1); break
-      case 'Home': setIndex(0); break
-      case 'End': setIndex(count); break
+      case 'Home': home(); break
+      case 'End': scan(count); break
       default: return
     }
     e.preventDefault()
@@ -185,7 +202,7 @@ export default function Atlas({ origin, onExit, soundtrack }) {
       onCancel={(e) => {
         e.preventDefault()
         if (blocked) return
-        if (index) setIndex(0)
+        if (index) home()
         else onExit()
       }}>
       <div className="atlas-board" ref={board} inert={blocked} onPointerMove={parallax}
@@ -193,7 +210,7 @@ export default function Atlas({ origin, onExit, soundtrack }) {
         onTouchEnd={swipe} onTouchCancel={() => { touch.current = null }}>
         <div className="atlas-corners" aria-hidden="true"><i /><i /><i /><i /></div>
         <header className="atlas-top">
-          <button className="atlas-name" onClick={() => setIndex(0)} aria-label="Om Nagpure, back to start">
+          <button className="atlas-name" onClick={home} aria-label="Om Nagpure, back to start">
             <b>ON</b>
             <span>{profile.name}<small>AI / ML · Python developer</small></span>
           </button>
@@ -201,17 +218,17 @@ export default function Atlas({ origin, onExit, soundtrack }) {
             <button onClick={() => setPause(!paused)} aria-label={paused ? 'Play motion' : 'Pause motion'} title={paused ? 'Play motion' : 'Pause motion'}>
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
-            <button onClick={() => setRoom(true)} title="3D room" aria-label="Open 3D room"><Monitor size={17} /></button>
+            <button onClick={() => show('room', index)} title="3D room" aria-label="Open 3D room"><Monitor size={17} /></button>
             <button className="atlas-exit" onClick={onExit} aria-label="Return to professional view">
               <span>Professional</span><X size={17} />
             </button>
           </div>
         </header>
         {soundtrack && <SoundButton soundtrack={soundtrack} withSlider />}
-        <Illustration index={index} select={setIndex} open={() => setReading(true)} paused={paused} />
+        <Illustration index={index} select={scan} open={() => openChapter(index)} paused={paused} />
         <div className="atlas-copy" aria-live="polite" aria-atomic="true">
           {current ? (
-            <button className="atlas-panel" key={current.id} onClick={() => setReading(true)}>
+            <button className="atlas-panel" key={current.id} onClick={() => openChapter(index)}>
               <span className="atlas-meta">Section / {number(index)} <ArrowUpRight size={16} /></span>
               <strong>{current.title}</strong>
               <span className="atlas-progress" style={{ '--progress': index / count }} />
@@ -229,14 +246,14 @@ export default function Atlas({ origin, onExit, soundtrack }) {
         <nav className="atlas-rail" aria-label="Portfolio sections">
           <div><strong>{number(index)}</strong> / {number(count)}</div>
           {sections.map(({ id, title }, i) => (
-            <button key={id} onClick={() => { setIndex(i + 1); setReading(true) }} aria-label={title} aria-current={i + 1 === index ? 'step' : undefined}>
+            <button key={id} onClick={() => openChapter(i + 1)} aria-label={title} aria-current={i + 1 === index ? 'step' : undefined}>
               <span>{title}</span><b>{number(i + 1)}</b>
             </button>
           ))}
         </nav>
         <footer className="atlas-foot">
           <span>Wheel / Swipe / Arrows</span>
-          <button className="atlas-scroll" onClick={() => index === count ? setIndex(0) : step(1)}>
+          <button className="atlas-scroll" onClick={() => index === count ? home() : step(1)}>
             {index === count ? 'Back to start' : index ? 'Next section' : 'Scroll to scan'}
             {index === count ? <ArrowUp size={17} /> : <ChevronsDown size={19} />}
           </button>
@@ -246,8 +263,8 @@ export default function Atlas({ origin, onExit, soundtrack }) {
           </div>
         </footer>
       </div>
-      {reading && <Chapter sections={sections} index={index} select={setIndex} close={() => setReading(false)} soundButton={soundButton} />}
-      {room && <Room origin="50% 50%" onExit={() => setRoom(false)} returnLabel="Illustration" soundtrack={soundtrack} />}
+      {reading && <Chapter sections={sections} index={index} select={openChapter} close={home} soundButton={soundButton} />}
+      {room && <Room origin="50% 50%" onExit={() => scan(index)} returnLabel="Illustration" soundtrack={soundtrack} />}
     </dialog>
   )
 }
