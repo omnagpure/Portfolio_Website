@@ -1,10 +1,10 @@
-import trackUrl from '../assets/audio/back-in-black.mp3'
+import trackUrl from '../assets/audio/gr0za-background-music-background-637356.mp3'
 
 export function startSoundtrack() {
   if (typeof Audio === 'undefined') return null
   const audio = new Audio(trackUrl)
   audio.loop = true
-  let volume = 10
+  let volume = 5
   let context
   let gain
   try {
