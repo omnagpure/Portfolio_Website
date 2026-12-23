@@ -32,7 +32,7 @@ export default function Chapter({ sections, index, select, close, soundButton })
   useLayoutEffect(() => {
     ref.current.scrollTop = 0
     heading.current.focus({ preventScroll: true })
-    ref.current.querySelector('[aria-current="page"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
+    ref.current.querySelector('[aria-current="page"]')?.scrollIntoView({ inline: 'center', block: 'nearest' })
   }, [index])
 
   return (
@@ -56,7 +56,7 @@ export default function Chapter({ sections, index, select, close, soundButton })
         </div>
         <View go={(id) => select(sections.findIndex((s) => s.id === id) + 1)} />
         <footer className="chapter-foot">
-          <button onClick={close}><ArrowLeft size={15} /> Back to immersive home</button>
+          <button onClick={close} aria-label="Back to immersive home"><ArrowLeft size={15} /> Back <span>to immersive home</span></button>
           <button onClick={() => select(next ? index + 1 : 1)}>{next?.title ?? sections[0].title} <ArrowRight size={15} /></button>
         </footer>
       </div>

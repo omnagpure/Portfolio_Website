@@ -39,7 +39,7 @@ function Preview({ project }) {
       <div className="project-images">
         {images.length > 0 && (
           <button className="project-cover" onClick={() => setViewing(true)} aria-label={`Enlarge ${project.short} screenshot`}>
-            <img src={images[shot].src} alt={images[shot].alt} />
+            <img src={images[shot].preview} alt={images[shot].alt} decoding="async" />
             <Maximize2 size={18} />
           </button>
         )}
@@ -47,7 +47,7 @@ function Preview({ project }) {
           <div className="shot-belt" role="group" aria-label="Choose a screenshot">
             {images.map((image, i) => (
               <button key={image.src} onClick={() => setShot(i)} aria-pressed={shot === i}>
-                <img src={image.src} alt={image.alt} />
+                <img src={image.preview} alt={image.alt} loading="lazy" decoding="async" />
               </button>
             ))}
           </div>

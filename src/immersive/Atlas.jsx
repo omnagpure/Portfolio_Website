@@ -12,7 +12,7 @@ import Instrument from './Instruments'
 import Room from './Experience'
 import Chapter from './Chapter'
 import SoundButton from './SoundButton'
-import portrait from './om-ink.png'
+import portrait from './om-ink.webp'
 import './atlas.css'
 
 const sections = [
@@ -221,7 +221,10 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
     const dx = start.clientX - e.changedTouches[0].clientX
     const dy = start.clientY - e.changedTouches[0].clientY
     const distance = Math.abs(dx) > Math.abs(dy) ? dx : dy
-    if (Math.abs(distance) > 46) step(Math.sign(distance))
+    if (Math.abs(distance) <= 46) return
+    // A swipe starting on a tool should not also activate it on release.
+    if (e.cancelable) e.preventDefault()
+    step(Math.sign(distance))
   }
 
   function keyboard(e) {
@@ -287,7 +290,7 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
             <div className="atlas-intro">
               <span className="atlas-meta">Portfolio // {year}</span>
               <h1>I build AI tools, data pipelines and web apps.</h1>
-              <p>Scroll or select a tool to explore my work.</p>
+              <p><span className="atlas-desktop">Scroll or select</span><span className="atlas-touch">Swipe or tap</span> a tool to explore my work.</p>
             </div>
           )}
         </div>
@@ -302,9 +305,13 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
           ))}
         </nav>
         <footer className="atlas-foot">
-          <span>Wheel / Swipe / Arrows</span>
+          <span className="atlas-keys">
+            <kbd>↑</kbd><kbd>↓</kbd> Browse
+            {index > 0 && <><kbd>Enter</kbd> Open</>}
+            <kbd>Esc</kbd> {index ? 'Home' : 'Exit'}
+          </span>
           <button className="atlas-scroll" onClick={() => index === count ? home() : step(1)}>
-            {index === count ? 'Back to start' : index ? 'Next section' : 'Scroll to scan'}
+            {index === count ? 'Back to start' : index ? 'Next section' : 'Start scan'}
             {index === count ? <ArrowUp size={17} /> : <ChevronsDown size={19} />}
           </button>
           <div>

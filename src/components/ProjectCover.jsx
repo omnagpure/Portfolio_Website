@@ -4,12 +4,12 @@ import { getProjectImages } from '../lib/assets'
 const iconFor = { 'AI / ML': LayoutDashboard, 'Data Engineering': Database, 'Web Development': Globe }
 
 // Shows the first screenshot if one exists, otherwise a clean generated cover.
-export default function ProjectCover({ project, className = '' }) {
+export default function ProjectCover({ project, className = '', fullSize = false }) {
   const [img] = getProjectImages(project.slug)
   if (img)
     return (
       <img
-        src={img.src}
+        src={fullSize ? img.src : img.preview}
         alt={`${project.short} screenshot`}
         loading="lazy"
         decoding="async"

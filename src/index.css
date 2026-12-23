@@ -371,7 +371,9 @@ body::before {
   .hero h1 span { font-size: 0.87em; line-height: 1.15; margin-top: 8px; }
   .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-actions .btn { padding: 12px 6px; font-size: 12px; gap: 5px; }
-  .hero-actions ul a, .hero-actions ul button { width: 36px; height: 36px; }
+  .hero-actions ul { gap: clamp(4px, 3vw - 6px, 8px); }
+  .hero-actions li > a, .hero-actions button[aria-haspopup="menu"] { width: 44px; height: 44px; }
+  .hero-actions [role="menuitem"] { min-height: 44px; }
   .hero-portrait { --diameter: min(300px, 84vw); min-height: calc(var(--diameter) + 20px); }
   .portrait-label { padding: 9px 11px; font-size: 10px; }
   .portfolio-section { padding-top: 72px; }
@@ -472,6 +474,9 @@ body::before {
   color: var(--text);
   font-size: 0.95rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .input { font-size: 16px; }
 }
 .input::placeholder {
   color: var(--muted);

@@ -91,7 +91,7 @@ export default function ProjectDetail() {
         </header>
 
         <div className="mt-10 aspect-[16/8] overflow-hidden rounded-2xl border border-line">
-          <ProjectCover project={p} />
+          <ProjectCover project={p} fullSize />
         </div>
 
         <div className="mt-14 space-y-14">

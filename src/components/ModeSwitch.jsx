@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { createPortal, preload } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { LoaderCircle, Aperture } from 'lucide-react'
 import { startSoundtrack } from '../immersive/soundtrack'
+import portrait from '../immersive/om-ink.webp'
 
 // History survives a refresh. Only reopen views created by this document.
 const pageLoad = performance.timeOrigin
@@ -55,6 +56,7 @@ export default function ModeSwitch({ closeMenu }) {
 
   useEffect(() => {
     if (!active) return
+    preload(portrait, { as: 'image', fetchPriority: 'high' })
     const button = trigger.current
     let cancelled = false
     // Forward can re-enter immersive mode without a button click.

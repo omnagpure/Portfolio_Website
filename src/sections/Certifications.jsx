@@ -22,7 +22,7 @@ export default function Certifications() {
                   aria-label={`View ${c.title} certificate full size`}
                   className="grid size-[76px] shrink-0 place-items-center rounded-[14px] border border-line bg-surface-2 p-1.5 sm:size-[88px]"
                 >
-                  <img src={img} alt={`${c.title} certificate`} loading="lazy" decoding="async" className="w-full object-contain" />
+                  <img src={getCertImage(c.id, { preview: true })} alt={`${c.title} certificate`} loading="lazy" decoding="async" className="w-full object-contain" />
                 </a>
               ) : (
                 <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${t.tile}`}>
