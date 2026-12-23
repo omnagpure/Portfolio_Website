@@ -80,7 +80,7 @@ function Preview({ project }) {
 
 export default function WorkIndex() {
   const [category, setCategory] = useState('All')
-  const [expanded, setExpanded] = useState(projects[0]?.slug)
+  const [expanded, setExpanded] = useState(null)
   const filtered = (name) => projects.filter((p) => name === 'All' || p.category === name)
   return (
     <>
@@ -88,7 +88,7 @@ export default function WorkIndex() {
         {categories.map((name) => (
           <button key={name} aria-pressed={name === category} onClick={() => {
             setCategory(name)
-            setExpanded(filtered(name)[0]?.slug)
+            setExpanded(null)
           }}>{name} <b>{filtered(name).length}</b></button>
         ))}
       </div>

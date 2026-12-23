@@ -1,10 +1,39 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Download, Maximize2 } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Disc3, Download, Maximize2, Sparkles } from 'lucide-react'
 import { profile, experience, education, certifications, currentlyLearning } from '../data/profile'
 import { skillGroups } from '../data/skills'
 import { projects } from '../data/projects'
 import { getCertImage, resumeFileName, resumeUrl } from '../lib/assets'
 import MediaViewer from './MediaViewer'
+
+const learningTopics = [
+  {
+    topic: 'RAG',
+    note: 'I’m learning how retrieval-augmented generation (RAG) finds relevant passages in documents and uses them to answer a question.',
+  },
+  {
+    topic: 'Agentic AI',
+    note: 'I’m exploring how AI agents break a task into steps, choose tools and check their results.',
+  },
+  {
+    topic: 'MCP',
+    note: 'I’m learning how to use the Model Context Protocol (MCP) to connect AI apps to tools and data sources.',
+  },
+  ...currentlyLearning.filter(({ topic }) => topic === 'Data Structures & Algorithms' || topic === 'SQL'),
+]
+
+function LearningTopics() {
+  const [selected, setSelected] = useState(learningTopics[0].topic)
+  const current = learningTopics.find((item) => item.topic === selected)
+  return (
+    <section className="bio-notes">
+      <h2><BookOpen size={20} aria-hidden="true" /> Currently learning</h2>
+      <Filters label="Learning topics" options={learningTopics.map(({ topic }) => [topic])}
+        selected={selected} change={setSelected} />
+      <p aria-live="polite">{current.note}</p>
+    </section>
+  )
+}
 
 export function About({ go }) {
   return (
@@ -26,6 +55,20 @@ export function About({ go }) {
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16} /></a>
         </div>
       </div>
+      <LearningTopics />
+      <section className="bio-notes">
+        <h2><Sparkles size={20} aria-hidden="true" /> Beyond coding</h2>
+        <dl>
+          <div>
+            <dt>Favourite song</dt>
+            <dd className="bio-song"><Disc3 size={20} aria-hidden="true" /> My Ordinary Life</dd>
+          </div>
+          <div>
+            <dt>Fun fact</dt>
+            <dd>I occasionally imagine what it would be like to live in a completely different country.</dd>
+          </div>
+        </dl>
+      </section>
     </div>
   )
 }

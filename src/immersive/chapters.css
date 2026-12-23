@@ -167,10 +167,21 @@
 
 /* Biography and timeline */
 .bio-layout { align-items: center; }
-.bio-layout h2 { font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem); letter-spacing: -.045em; line-height: 1.12; font-weight: 600; margin: 12px 0 18px; }
+.bio-layout > div h2 { font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem); letter-spacing: -.045em; line-height: 1.12; font-weight: 600; margin: 12px 0 18px; }
 .bio-stats { display: grid; grid-template-columns: repeat(3,1fr); border-block: 1px solid var(--rule); }
 .bio-stats button { text-align: left; padding: 16px 4px; }
 .bio-stats b { display: block; font: 600 38px var(--font-display); }
+.bio-notes { align-self: start; border-top: 1px solid var(--rule); padding-top: 20px; }
+.bio-notes h2, .bio-song { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.bio-notes h2 { font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -.035em; margin-bottom: 16px; }
+.bio-notes svg, .bio-notes dt { color: var(--blue); }
+.bio-notes .paper-filters { margin-bottom: 14px; }
+.bio-notes dt { font: var(--label); letter-spacing: .055em; text-transform: uppercase; }
+.bio-notes dd { margin-top: 5px; line-height: 1.55; }
+.bio-notes dl > div + div { margin-top: 18px; color: var(--pencil); }
+.bio-song { font-size: 18px; letter-spacing: -.02em; }
+[data-section="about"] .chapter-foot { margin-top: clamp(32px, 4vw, 56px); }
+
 .paper-log {
   --inset: clamp(24px, 4vw, 52px);
   border-left: 1px dashed var(--pencil);
