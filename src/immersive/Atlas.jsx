@@ -1,6 +1,9 @@
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowUp, ArrowUpRight, ChevronsDown, Monitor, Pause, Play, X } from 'lucide-react'
+import {
+  ArrowDown, ArrowUp, ArrowUpRight, BriefcaseBusiness, ChevronsDown, Cpu, FileText,
+  FolderOpen, GraduationCap, Monitor, Pause, Play, Send, UserRound, X,
+} from 'lucide-react'
 import { profile, education, experience, certifications } from '../data/profile'
 import { skillGroups } from '../data/skills'
 import { projects } from '../data/projects'
@@ -13,19 +16,19 @@ import portrait from './om-ink.png'
 import './atlas.css'
 
 const sections = [
-  { id: 'about', title: 'About me', x: 29, y: 15, angle: -10,
+  { id: 'about', title: 'About me', Icon: UserRound, x: 29, y: 15, angle: -10,
     facts: [['Based in', 'Pune, India'], ['Focus', 'AI / ML'], ['Status', profile.availability]] },
-  { id: 'projects', title: 'Projects', x: 74, y: 13, angle: 8,
+  { id: 'projects', title: 'Projects', Icon: FolderOpen, x: 74, y: 13, angle: 8,
     facts: [['Projects', projects.length], ['Latest tools', 'Python / SQL'], ['Platforms', 'Web / Data / AI']] },
-  { id: 'experience', title: 'Experience', x: 90, y: 39, angle: 12,
+  { id: 'experience', title: 'Experience', Icon: BriefcaseBusiness, x: 90, y: 39, angle: 12,
     facts: [['Entries', experience.length], ['Work', 'Personal / Freelance'], ['Client', 'ServiceGuru Solutions']] },
-  { id: 'skills', title: 'Skills', x: 12, y: 45, angle: -6,
+  { id: 'skills', title: 'Skills', Icon: Cpu, x: 12, y: 45, angle: -6,
     facts: [['Languages', skillGroups[0].items.join(' / ')], ['Topics', skillGroups.length], ['Tools', 'PyTorch / FastAPI']] },
-  { id: 'education', title: 'Education', x: 17, y: 79, angle: -9,
+  { id: 'education', title: 'Education', Icon: GraduationCap, x: 17, y: 79, angle: -9,
     facts: [['Degree', 'B.E. in AI / ML'], ['College', 'PES Modern, Pune'], ['Period', education[0].period]] },
-  { id: 'resume', title: 'Résumé', x: 79, y: 82, angle: 14,
+  { id: 'resume', title: 'Résumé', Icon: FileText, x: 79, y: 82, angle: 14,
     facts: [['Format', 'PDF'], ['Credentials', certifications.length], ['Status', profile.availability]] },
-  { id: 'contact', title: 'Contact', x: 90, y: 62, angle: -12,
+  { id: 'contact', title: 'Contact', Icon: Send, x: 90, y: 62, angle: -12,
     facts: [['Location', 'Pune, India'], ['Time zone', 'UTC +05:30'], ['GitHub', '@' + profile.githubUser]] },
 ]
 const number = (n) => String(n).padStart(2, '0')
@@ -38,15 +41,17 @@ function Portrait({ onReady }) {
   const label = 'Illustration of Om Nagpure surrounded by engineering tools'
   if (fallback) return <img className="atlas-portrait" data-fallback="true" src={photoUrl} alt={label} />
 
-  // Both layers use the original PNG. The upper cut follows the jaw shadow
-  // so the head can sit closer to the collar without scaling the artwork.
+  // Keep the original artwork. The body outline follows the jaw and the
+  // small inner contour clears the gap between the two rightmost fingers.
   return (
     <svg className="atlas-portrait" viewBox="0 0 1122 1402" role="img" aria-label={label}>
       <defs>
         <image id={id} href={portrait} width="1122" height="1402" onLoad={onReady}
           onError={() => { setFallback(true); onReady() }} />
         <clipPath id={`${id}-body`}>
-          <path d="M0 0H370V150L406 190V250L436 280L465 294H595L610 275L656 260V180L664 145V0H1122V1402H0Z" />
+          <path clipRule="evenodd" d="
+            M0 0H370V150L406 190V250L436 280L465 294H595L610 275L656 260V180L664 145V0H1122V1402H0Z
+            M1056 649H1091L1082 666Q1076 682 1069 681L1062 679Z" />
         </clipPath>
         <linearGradient id={`${id}-shadow`} gradientUnits="userSpaceOnUse" x1="0" y1="316" x2="0" y2="336">
           <stop stopColor="white" />
@@ -62,9 +67,27 @@ function Portrait({ onReady }) {
   )
 }
 
-function Illustration({ index, select, open, paused }) {
+function Illustration({ index, select, open, paused, highlightProps }) {
   const current = sections[index - 1]
   const [ready, setReady] = useState(false)
+  const artwork = useRef(null)
+  const beam = useRef(null)
+  const revealed = useRef(false)
+
+  // Reveal the loaded artwork once. Navigation and Pause should finish it immediately.
+  useLayoutEffect(() => {
+    if (!ready || revealed.current) return
+    revealed.current = true
+    if (paused || current || !artwork.current.animate) return
+    const timing = { duration: 850, delay: 150, easing: 'cubic-bezier(.32,0,.22,1)', fill: 'backwards' }
+    const reveal = artwork.current.animate({ clipPath: ['inset(0 0 100%)', 'inset(0 0 0%)'] }, timing)
+    const sweep = beam.current.animate({
+      transform: ['translateY(0)', 'translateY(100%)'],
+      opacity: [0, 1, 1, 0],
+    }, timing)
+    return () => { reveal.cancel(); sweep.cancel() }
+  }, [ready, paused, current])
+
   return (
     <div className="atlas-scene" data-scanning={!!current}>
       <div className="atlas-camera" style={{
@@ -72,15 +95,18 @@ function Illustration({ index, select, open, paused }) {
         '--dy': (50 - (current?.y ?? 50)) + '%',
       }}>
         <div className="atlas-depth">
-          <div className="atlas-print" />
-          <Portrait onReady={() => setReady(true)} />
+          <div className="atlas-art" ref={artwork} data-ready={ready}>
+            <div className="atlas-print" />
+            <Portrait onReady={() => setReady(true)} />
+          </div>
+          <div className="atlas-beam" ref={beam} aria-hidden="true" />
           {sections.map(({ id, title, x, y, angle }, i) => (
             <button key={id} className="atlas-tool" aria-label={current?.id === id ? 'Open ' + title : 'Scan ' + title}
-              data-active={current?.id === id} disabled={!!current && current.id !== id}
+              {...highlightProps(id)} data-active={current?.id === id} disabled={!!current && current.id !== id}
               style={{ left: x + '%', top: y + '%', '--angle': angle + 'deg', '--delay': -i * 0.7 + 's' }}
               onClick={() => current ? open() : select(i + 1)}>
               <Instrument id={id} />
-              <span>{number(i + 1)} / {title}</span>
+              <span><b>{number(i + 1)}</b>{title}</span>
             </button>
           ))}
         </div>
@@ -104,6 +130,7 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
   const reading = page === 'chapter'
   const room = page === 'room'
   const [pause, setPause] = useState(null)
+  const [highlight, setHighlight] = useState(null)
   const reduced = useReducedMotion()
   const paused = pause ?? reduced
   const touch = useRef(null)
@@ -111,15 +138,26 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
   const blocked = reading || room
   const soundButton = soundtrack && <SoundButton soundtrack={soundtrack} />
 
+  function highlightProps(id) {
+    return {
+      'data-highlight': !current && !blocked && highlight === id,
+      onPointerEnter: (e) => { if (e.pointerType !== 'touch') setHighlight(id) },
+      onPointerLeave: () => setHighlight(null),
+      onFocus: (e) => { if (e.currentTarget.matches(':focus-visible')) setHighlight(id) },
+      onBlur: () => setHighlight(null),
+    }
+  }
+
   useLayoutEffect(() => {
     const panel = dialog.current
     const previous = document.documentElement.style.overflow
     panel.showModal()
     document.documentElement.style.overflow = 'hidden'
-    if (!reduced) panel.animate?.({
+    const entrance = !reduced && panel.animate?.({
       clipPath: [`circle(0 at ${origin})`, `circle(150vmax at ${origin})`],
-    }, { duration: 560, easing: 'cubic-bezier(.56,0,.2,1)' })
+    }, { duration: 380, easing: 'cubic-bezier(.56,0,.2,1)' })
     return () => {
+      if (entrance) entrance.cancel()
       panel.close()
       document.documentElement.style.overflow = previous
     }
@@ -225,7 +263,8 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
           </div>
         </header>
         {soundtrack && <SoundButton soundtrack={soundtrack} withSlider />}
-        <Illustration index={index} select={scan} open={() => openChapter(index)} paused={paused} />
+        <Illustration index={index} select={scan} open={() => openChapter(index)}
+          paused={paused || blocked} highlightProps={highlightProps} />
         <div className="atlas-copy" aria-live="polite" aria-atomic="true">
           {current ? (
             <button className="atlas-panel" key={current.id} onClick={() => openChapter(index)}>
@@ -245,8 +284,10 @@ export default function Atlas({ origin, onExit, soundtrack, view, show }) {
         </div>
         <nav className="atlas-rail" aria-label="Portfolio sections">
           <div><strong>{number(index)}</strong> / {number(count)}</div>
-          {sections.map(({ id, title }, i) => (
-            <button key={id} onClick={() => openChapter(i + 1)} aria-label={title} aria-current={i + 1 === index ? 'step' : undefined}>
+          {sections.map(({ id, title, Icon }, i) => (
+            <button key={id} {...highlightProps(id)} onClick={() => openChapter(i + 1)}
+              aria-label={title} aria-current={i + 1 === index ? 'step' : undefined}>
+              <Icon size={19} aria-hidden="true" />
               <span>{title}</span><b>{number(i + 1)}</b>
             </button>
           ))}
