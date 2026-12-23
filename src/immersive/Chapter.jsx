@@ -49,7 +49,7 @@ export default function Chapter({ sections, index, select, close, soundButton })
         </nav>
         {soundButton}
       </header>
-      <div className="chapter-inner" key={section.id}>
+      <div className="chapter-inner" data-section={section.id} key={section.id}>
         <div className="chapter-title">
           <small>{profile.name} &nbsp; / &nbsp; {String(index).padStart(2, '0')} of {String(sections.length).padStart(2, '0')}</small>
           <h1 tabIndex={-1} ref={heading}>{section.title}</h1>

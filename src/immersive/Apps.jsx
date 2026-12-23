@@ -17,13 +17,12 @@ import {
 import { profile, education, certifications } from '../data/profile'
 import { skillGroups } from '../data/skills'
 import { projects } from '../data/projects'
-import { getCertImage, photoUrl, resumeFileName, resumeUrl } from '../lib/assets'
+import { getCertImage, resumeFileName, resumeUrl } from '../lib/assets'
 import EmailLink from '../components/EmailLink'
 
 export function About({ open }) {
   return (
     <div className="os-profile">
-      {photoUrl && <img src={photoUrl} alt={profile.name} />}
       <div>
         <span className="os-caption">{profile.location}</span>
         <h2>Hi, I’m {profile.firstName}.</h2>

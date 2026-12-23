@@ -291,7 +291,7 @@
   letter-spacing: 0.09em;
 }
 .os-welcome h1 {
-  font: 700 clamp(44px, 7vw, 120px)/1.1 var(--font-display);
+  font: 700 clamp(36px, 5.5vw, 76px)/1.1 var(--font-display);
   letter-spacing: -0.065em;
   margin: 12px 0;
 }
@@ -478,12 +478,12 @@
   letter-spacing: -0.035em;
 }
 .window-body h2 {
-  font-size: clamp(26px, 3vw, 38px);
+  font-size: clamp(22px, 2.4vw, 30px);
   line-height: 1.1;
   margin: 12px 0;
 }
 .window-body h3 {
-  font-size: 18px;
+  font-size: 17px;
 }
 .window-body p {
   color: var(--text-soft);
@@ -497,15 +497,17 @@
 .os-profile,
 .os-player {
   display: grid;
-  grid-template-columns: 32% 1fr;
   min-height: 100%;
   align-items: center;
   gap: 8%;
   background: linear-gradient(130deg, #382938, #151626);
 }
-.os-profile img {
-  width: 100%;
-  border-radius: 14px;
+.os-player {
+  grid-template-columns: 32% 1fr;
+}
+.os-profile > div {
+  width: min(100%, 60ch);
+  margin-inline: auto;
 }
 .os-profile p + p {
   margin-top: 12px;
@@ -710,7 +712,7 @@
 }
 .work-copy h2 {
   overflow-wrap: anywhere;
-  font-size: clamp(25px, 2.25vw, 32px);
+  font-size: clamp(21px, 2vw, 27px);
 }
 .window-body .work-stack {
   font:
@@ -820,7 +822,7 @@
     text-shadow: 0 3px 14px #141327;
   }
   .room-title h1 {
-    font: 700 clamp(32px, 9vw, 6vh)/1.2 var(--font-display);
+    font: 700 clamp(28px, 8vw, min(5.5vh, 42px))/1.2 var(--font-display);
     letter-spacing: -0.06em;
   }
   .room-title p {
@@ -889,7 +891,6 @@
     gap: 16px;
     align-content: center;
   }
-  .os-profile img,
   .player-disc {
     width: 120px;
   }

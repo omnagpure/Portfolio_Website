@@ -1,46 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight, Download, Maximize2 } from 'lucide-react'
 import { profile, experience, education, certifications, currentlyLearning } from '../data/profile'
 import { skillGroups } from '../data/skills'
 import { projects } from '../data/projects'
-import { photoUrl, getCertImage, resumeFileName, resumeUrl } from '../lib/assets'
+import { getCertImage, resumeFileName, resumeUrl } from '../lib/assets'
 import MediaViewer from './MediaViewer'
-
-function Portrait() {
-  const [resolution, setResolution] = useState(48)
-  const photo = useRef(null)
-  const canvas = useRef(null)
-  function draw() {
-    const ctx = canvas.current?.getContext('2d')
-    if (!ctx || !photo.current?.naturalWidth) return
-    const { naturalWidth: w, naturalHeight: h } = photo.current
-    const side = Math.min(w, h)
-    ctx.drawImage(photo.current, (w - side) / 2, (h - side) / 2, side, side, 0, 0, resolution, resolution)
-  }
-  useEffect(draw, [resolution])
-  return (
-    <figure className="pixel-photo">
-      <div>
-        <img ref={photo} onLoad={draw} src={photoUrl} alt={profile.name} />
-        {resolution < 240 && <canvas ref={canvas} width={resolution} height={resolution} aria-hidden="true" />}
-      </div>
-      <label>Portrait resolution
-        <input type="range" min="12" max="240" value={resolution} onChange={(e) => setResolution(+e.target.value)} />
-        <output>{resolution === 240 ? 'Full' : resolution + ' px'}</output>
-      </label>
-    </figure>
-  )
-}
 
 export function About({ go }) {
   return (
     <div className="bio-layout">
-      <Portrait />
       <div>
         <small>{profile.location}</small>
         <h2>{profile.tagline}</h2>
         <p>{profile.intro}</p>
         <p>Away from the keyboard I go trekking, and back at it I’m usually up too late gaming.</p>
+      </div>
+      <div>
         <div className="bio-stats">
           {[[projects.length, 'Projects', 'projects'], [certifications.length, 'Certificates', 'resume'], [skillGroups.length, 'Skill groups', 'skills']].map(([n, title, target]) => (
             <button key={target} onClick={() => go(target)}><b>{n}</b>{title} ↗</button>

@@ -4,10 +4,14 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { LoaderCircle, Aperture } from 'lucide-react'
 import { startSoundtrack } from '../immersive/soundtrack'
 
+// History survives a refresh. Only reopen views created by this document.
+const pageLoad = performance.timeOrigin
+
 export default function ModeSwitch({ closeMenu }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const view = location.state?.immersive
+  const savedView = location.state?.immersive
+  const view = savedView?.pageLoad === pageLoad ? savedView : null
   const active = !!view
   const atHome = view?.page === 'home'
   const [scene, setScene] = useState(null)
@@ -25,7 +29,7 @@ export default function ModeSwitch({ closeMenu }) {
     }
     navigate(location, {
       replace: active && !atHome,
-      state: { ...location.state, immersive: { page, index } },
+      state: { ...location.state, immersive: { page, index, pageLoad } },
     })
   }
 
@@ -53,7 +57,7 @@ export default function ModeSwitch({ closeMenu }) {
     if (!active) return
     const button = trigger.current
     let cancelled = false
-    // Forward and reload can also enter immersive mode without a button click.
+    // Forward can re-enter immersive mode without a button click.
     soundtrack.current ??= startSoundtrack()
     import('../immersive/Atlas').then(({ default: Experience }) => {
       if (!cancelled) setScene({ Experience, origin: origin.current, soundtrack: soundtrack.current })

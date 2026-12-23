@@ -322,7 +322,7 @@
 .atlas-intro, .atlas-panel { animation: atlas-reveal .45s ease-out; }
 .atlas-intro h1 {
   margin: 14px 0;
-  font: 500 clamp(23px, 2.15vw, 34px)/1.12 var(--font-display);
+  font: 500 clamp(21px, 1.95vw, 30px)/1.15 var(--font-display);
   letter-spacing: -.025em;
   text-wrap: balance;
 }
@@ -347,7 +347,7 @@
 }
 .atlas-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
 .atlas-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-.atlas-panel strong { display: block; margin: 14px 0 9px; font: bold clamp(20px,2vw,30px) var(--mono); }
+.atlas-panel strong { display: block; margin: 14px 0 9px; font: bold clamp(19px, 1.8vw, 26px) var(--mono); }
 .atlas-progress { display: block; height: 2px; background: #bad1ff; margin-bottom: 10px; }
 .atlas-progress::before { content: ''; display: block; background: var(--blue); height: 100%; width: calc(var(--progress) * 100%); }
 .atlas-fact {
@@ -439,11 +439,11 @@
   .atlas-copy { top: 72%; width: min(90vw, 430px); left: 50%; transform: translate(-50%, -50%); }
   .atlas-intro { text-align: center; }
   .atlas-intro .atlas-meta { justify-content: center; }
-  .atlas-intro h1 { font-size: clamp(21px, 5.8vw, 29px); margin: 7px auto; }
+  .atlas-intro h1 { font-size: clamp(20px, 5.4vw, 26px); margin: 7px auto; }
   .atlas-intro p { font-size: 11px; max-width: none; }
   .atlas-panel { padding: 12px 16px; }
   .atlas-panel .atlas-meta { display: none; }
-  .atlas-panel strong { font-size: 21px; margin: 0; }
+  .atlas-panel strong { font-size: 20px; margin: 0; }
   .atlas-progress { margin: 6px 0; }
   .atlas-fact { font-size: 11px; padding: 4px 0; }
   .atlas-open { position: absolute; right: 14px; top: 14px; font-size: 0; margin: 0; }
