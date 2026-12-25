@@ -98,6 +98,44 @@ export const projects = [
     },
   },
   {
+    slug: 'researchlens',
+    title: 'ResearchLens',
+    short: 'ResearchLens',
+    category: 'AI / ML',
+    status: 'Live',
+    accent: 'from-teal-600 to-blue-600',
+    summary:
+      'Search a collection of PDFs, compare what different papers report, and open each citation at the highlighted passage on its original page.',
+    problem:
+      'Two papers can report scores for the same model under different conditions. Checking a comparison means finding the original table, metric and test split in each PDF.',
+    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'BM25', 'Gemini', 'Qdrant', 'IndexedDB'],
+    highlights: ['Side-by-side PDF comparison', 'Page-level citations', 'Hybrid search', 'English OCR'],
+    github: 'https://github.com/omnagpure/ResearchLens',
+    demo: 'https://research-lens-flame.vercel.app/',
+    caseStudy: {
+      overview:
+        'Upload two to five papers and ask what they report about a topic. ResearchLens lines up the evidence by document. Select a citation to inspect the highlighted passage in the PDF, including the surrounding table or paragraph.',
+      architecture: [
+        { label: 'Library', items: ['React workspace', 'IndexedDB'] },
+        { label: 'Extraction', items: ['FastAPI', 'Printed English OCR'] },
+        { label: 'Retrieval', items: ['BM25 keyword ranking', 'Gemini embeddings', 'Qdrant vector search'] },
+        { label: 'Evidence', items: ['Quoted passages', 'PDF page highlights'] },
+      ],
+      implementation: [
+        'FastAPI extracts text from uploaded PDFs and uses OCR for scanned pages. The browser stores each document and its extracted pages in IndexedDB.',
+        'Readers can search for exact terms with BM25, search by meaning with embeddings, or combine both rankings.',
+        'Gemini can answer a question using retrieved excerpts. Keyword search, document comparison and the citation reader also work without provider credentials.',
+      ],
+      outcomes: [
+        'On 12 held-out questions about three papers, hybrid search found 9 of 11 labelled pages in the top five results. Keyword search found 8.',
+        'Across the full 34-question evaluation, all 20 displayed quotations matched their cited pages. The app produced a supported claim for 17 of 27 answerable questions and declined all seven unsupported questions.',
+      ],
+      future: [
+        'Improve coverage on answerable questions and bring the time to the first supporting quotation within the five-second target.',
+      ],
+    },
+  },
+  {
     slug: 'multi-agent-research-assistant',
     title: 'Multi-Agent Research Assistant',
     short: 'Research Assistant',
