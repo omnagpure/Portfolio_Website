@@ -117,6 +117,18 @@ export const experience = [
   },
   {
     kind: 'personal',
+    title: 'ResearchLens',
+    description: 'Open the ResearchLens demo',
+    org: 'Personal project',
+    link: 'https://research-lens-flame.vercel.app/',
+    points: [
+      'Built a React and FastAPI workspace for comparing PDFs side by side. Each citation opens the original page with the supporting passage highlighted.',
+      'Added OCR for scanned English pages and combined BM25 keyword search with Gemini embeddings stored in Qdrant.',
+      'Evaluated retrieval on 12 held-out questions. Hybrid search returned 9 of 11 labelled pages in the top five results, compared with 8 for keyword search alone.',
+    ],
+  },
+  {
+    kind: 'personal',
     title: 'Multi-Agent Research Assistant',
     org: 'Personal project',
     link: 'https://multi-agent-research-assistant.omnagpure111.workers.dev/',
