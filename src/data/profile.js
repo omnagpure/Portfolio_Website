@@ -106,8 +106,7 @@ export const currentlyLearning = [
 export const experience = [
   {
     kind: 'personal',
-    title: 'Vesper',
-    description: 'An AI business intelligence tool',
+    title: 'Vesper – AI Business Intelligence Platform',
     org: 'Personal project',
     points: [
       'Designed and built a modular Streamlit + pandas analytics application, from ingestion and cleaning through forecasting, anomaly detection and reporting.',
