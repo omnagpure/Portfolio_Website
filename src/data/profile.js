@@ -30,7 +30,7 @@ export const education = [
     institution: 'PES Modern College of Engineering',
     location: 'Pune, Maharashtra',
     period: '2023 – 2027 (final year)',
-    score: 'CGPA: 8.314',
+    score: 'CGPA: 8.2',
     coursework: [
       'Data Structures & Algorithms',
       'Object-Oriented Programming',

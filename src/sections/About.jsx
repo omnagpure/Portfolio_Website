@@ -7,7 +7,7 @@ const pillars = [
   {
     Icon: GraduationCap,
     title: 'Education',
-    text: 'B.E. in Artificial Intelligence & Machine Learning at PES Modern College of Engineering, Pune (CGPA 8.314).',
+    text: 'B.E. in Artificial Intelligence & Machine Learning at PES Modern College of Engineering, Pune (CGPA 8.2).',
   },
   {
     Icon: Brain,
