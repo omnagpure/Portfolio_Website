@@ -17,7 +17,9 @@ export const skillGroups = [
       'Feature Engineering',
       'Model Evaluation',
       'Transformer fine-tuning',
-      'LLM agents (LangGraph)',
+      'LLM agents',
+      'LangChain',
+      'LangGraph',
       'PyTorch',
       'Hugging Face',
       'Scikit-learn',
@@ -34,5 +36,5 @@ export const skillGroups = [
     items: ['Streamlit', 'FastAPI', 'REST APIs', 'HTML', 'CSS'],
   },
   { id: 'db', title: 'Databases', icon: 'Database', items: ['MySQL', 'SQLite', 'PostgreSQL', 'SQL Server'] },
-  { id: 'tools', title: 'Developer Tools', icon: 'Wrench', items: ['Git', 'GitHub', 'VS Code', 'Jupyter Notebook'] },
+  { id: 'tools', title: 'Cloud & Developer Tools', icon: 'Wrench', items: ['AWS Cloud', 'Git', 'GitHub', 'VS Code', 'Jupyter Notebook'] },
 ]
